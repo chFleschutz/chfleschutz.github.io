@@ -20,20 +20,18 @@
 	<div class="image-container">
 		<img src={image} alt="{title} Image" />
 	</div>
-	<div class="details-container">
-		<div class="details-inner">
-			<h2>{title}</h2>
-			<p class="details-text">{description}</p>
-			<p class="details-button text-gradient">View Project →</p>
-		</div>
+	<div class="details-container" class:reversed>
+		<h2>{title}</h2>
+		<p class="details-text">{description}</p>
+		<p class="details-button text-gradient">View Project →</p>
 	</div>
 </a>
 
 <style>
 	.showcase {
 		display: flex;
-		max-width: var(--main-max-width);
-		width: var(--main-width);
+		align-items: center;
+		gap: 2rem;
 		margin: 0 auto;
 	}
 
@@ -45,14 +43,9 @@
 		flex-direction: row-reverse;
 	}
 
-	.showcase.reversed .details-inner {
-		padding: 6% 2% 6% 16%;
-	}
-
 	.image-container {
 		width: 60%;
 		height: 400px;
-		margin: 2rem;
 		overflow: hidden;
 		border-radius: 10px;
 	}
@@ -67,19 +60,16 @@
 	.details-container {
 		width: 40%;
 		display: flex;
-		align-items: center;
-	}
-
-	.details-inner {
-		display: flex;
 		flex-direction: column;
 		text-align: left;
 		text-transform: none;
-		text-wrap: normal;
-		padding: 6% 16% 6% 1%;
 	}
 
-	.details-inner h2 {
+	.details-container.reversed {
+		padding-left: 2rem;
+	}
+
+	.details-container h2 {
 		margin-bottom: 1rem;
 	}
 
@@ -107,10 +97,6 @@
 			flex-direction: column;
 		}
 
-		.showcase.reversed .details-inner {
-			padding: 0;
-		}
-
 		.image-container {
 			width: 100%;
 			height: 300px;
@@ -119,13 +105,9 @@
 
 		.details-container {
 			width: 100%;
-			padding: 0 2rem;
-			text-align: center;
-		}
-
-		.details-inner {
 			padding: 0;
+			text-align: center;
+			align-items: center;
 		}
-
 	}
 </style>

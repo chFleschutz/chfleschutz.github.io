@@ -9,7 +9,7 @@
 	let projectSection = $state<HTMLElement | null>();
 </script>
 
-<section style="margin-top: -140px;">
+<div style="margin-top: -140px;">
 	<Hero />
 	<button
 		class="chevron hover-effect"
@@ -20,7 +20,7 @@
 	>
 		<FontAwesomeIcon icon={faChevronDown} size="2x" />
 	</button>
-</section>
+</div>
 <section bind:this={projectSection}>
 	<div class="section-header">
 		<h2 class="section-title text-gradient">Showcase</h2>
@@ -76,11 +76,7 @@
 		display: grid;
 		grid-template-columns: 1fr repeat(1, auto) 1fr;
 		align-items: center;
-		padding: 4rem;
-		margin: 100px 0 0 0;
-		max-width: var(--main-max-width);
-		width: var(--main-width);
-		margin: 0 auto;
+		margin: 4rem auto;
 	}
 
 	.section-title {

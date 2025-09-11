@@ -66,6 +66,12 @@ img {
     border-radius: 10px;
 }
 
+section {
+    max-width: var(--main-max-width);
+    width: var(--main-width);
+    margin: 0 auto;
+}
+
 .fullpage-container {
     position: relative;
     width: 70vw;
@@ -101,6 +107,7 @@ button {
 }
 
 .hover-effect {
+    display: inline-block;
     transition: transform ease 0.2s;
     padding: 0.5rem;
 }
