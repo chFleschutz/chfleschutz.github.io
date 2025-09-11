@@ -1,6 +1,6 @@
 ---
 title: Aegix Engine
-description: A Vulkan game engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management.
+description: A Vulkan render engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management.
 coverImage: /images/aegix/aegix-helmets.webp
 images: 
     - /images/aegix/aegix-helmets.webp
@@ -29,15 +29,15 @@ sortPriority: 99
 
 ## Overview
 
-Aegix Engine is a custom-built game engine I created to explore low-level graphics programming and game engine architecture. It serves as a foundation for experimenting with advanced rendering techniques and engine systems like ECS, editor tools and multipass rendering.
+Aegix Engine is a custom-built render engine I created to explore low-level graphics programming and render engine architecture. It serves as a foundation for experimenting with advanced rendering techniques and engine systems like ECS, editor tools and multipass rendering.
 
-The project originally started as research for my bachelor’s thesis on Vulkan rendering and I continued to expand it with features I encountered at university and online. While not a full production engine, it implements many modern rendering techniques and serves as a sandbox for experimenting with new ideas.
+The project originally started as research for my bachelor’s thesis on Vulkan rendering and I continued to expand it with features I encountered at university and online. While it's not a full production engine, it implements many modern rendering techniques and serves as a sandbox for experimenting with new ideas.
 
 The core rendering systems are contained within Aegix Engine, while smaller independent modules are split into their own libraries:
 
-- [`aegix-assets`](https://github.com/chFleschutz/aegix-assets) - Collection of sample assets
-- [`aegix-gltf`](https://github.com/chFleschutz/aegix-gltf) - Custom GLTF model loader
 - [`aegix-log`](https://github.com/chFleschutz/aegix-log) - Lightweight logging system
+- [`aegix-gltf`](https://github.com/chFleschutz/aegix-gltf) - Custom GLTF model loader
+- [`aegix-assets`](https://github.com/chFleschutz/aegix-assets) - Collection of sample assets
 
 ## Features
 
