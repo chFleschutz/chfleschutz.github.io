@@ -75,7 +75,8 @@
 		flex-direction: column;
 		text-align: left;
 		text-transform: none;
-		padding: 6% 16% 6% 2%;
+		text-wrap: normal;
+		padding: 6% 16% 6% 1%;
 	}
 
 	.details-inner h2 {

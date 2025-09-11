@@ -29,22 +29,22 @@
 	<div class="project-list">
 		<ProjectShowcase
 			title="Aegix Engine"
-			description="A Vulkan game engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management."
+			description="A Vulkan render engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management."
 			link="/projects/aegix-engine"
 			image="/images/aegix/aegix-helmets.webp"
-		/>
-		<ProjectShowcase
-			title="Dustveil"
-			description="A Horde shooter with co-op multiplayer, built in Unreal Engine 5 as a student team project."
-			link="/projects/dustveil"
-			image="/images/dustveil/dustveil-horde.webp"
-			reversed={true}
 		/>
 		<ProjectShowcase
 			title="Medical Visualization"
 			description="Visualizes CT scans with direct volume rendering and slice viewing using Qt and OpenGL."
 			link="/projects/medical-visualization"
 			image="/images/medical-vis/volume-render-phong.webp"
+			reversed={true}
+		/>
+		<ProjectShowcase
+			title="Dustveil"
+			description="A Horde shooter with co-op multiplayer, built in Unreal Engine 5 as a student team project."
+			link="/projects/dustveil"
+			image="/images/dustveil/dustveil-horde.webp"
 		/>
 	</div>
 </section>

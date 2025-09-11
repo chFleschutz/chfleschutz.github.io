@@ -6,7 +6,7 @@
 <div class="hero">
 	<div class="hero-text">
 		<h2 class="text-gradient">Hi, I'm Christoph</h2>
-		<p>I'm a master's student specializing in C++ programming and real-time graphics</p>
+		<p>I'm a Master's student specializing in C++ development and GPU programming</p>
 		<LinkIcons />
 	</div>
 	<div class="sdf">
