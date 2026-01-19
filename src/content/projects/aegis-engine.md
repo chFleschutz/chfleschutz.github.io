@@ -60,15 +60,15 @@ The engine features a physically based rendering (PBR) pipeline that produces re
 This integrates naturally with the deferred rendering pipeline. Instead of computing the lighting during object rendering, the material properties are written into the **G‑Buffer**, which creates a set of images that store per‑pixel surface attributes, shown in the images below:
 
 <CarouselImage images={[
-    '/images/aegis/aegis-pbr-albedo.webp',
-    '/images/aegis/aegis-pbr-ao.webp',
-    '/images/aegis/aegis-pbr-metallic.webp',
-    '/images/aegis/aegis-pbr-roughness.webp',
+    '/images/aegis/pbr-albedo.webp',
+    '/images/aegis/pbr-ao.webp',
+    '/images/aegis/pbr-metallic.webp',
+    '/images/aegis/pbr-roughness.webp',
 ]}/>
 
 In a subsequent stage, a compute shader combines these buffers to calculate the final lit image:
 
-![PBR Lit](/images/aegis/aegis-pbr-lit.webp)
+![PBR Lit](/images/aegis/pbr-lit.webp)
 
 The PBR lighting model splits light into diffuse (soft light) and specular (shiny reflections), controlled by the material’s roughness. Diffuse reflection is modeled using a simple Lambertian term, while specular reflection is handled using the more complex **Cook‑Torrance BRDF** approximation.
 

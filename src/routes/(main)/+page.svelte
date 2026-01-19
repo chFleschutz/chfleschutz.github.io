@@ -28,10 +28,10 @@
 	</div>
 	<div class="project-list">
 		<ProjectShowcase
-			title="Aegix Engine"
+			title="Aegis Engine"
 			description="A Vulkan render engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management."
-			link="/projects/aegix-engine"
-			image="/images/aegix/aegix-helmets.webp"
+			link="/projects/aegis-engine"
+			image="/images/aegis/helmets.webp"
 		/>
 		<ProjectShowcase
 			title="Medical Visualization"
