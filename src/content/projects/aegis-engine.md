@@ -1,13 +1,13 @@
 ---
-title: Aegix Engine
+title: Aegis Engine
 description: A Vulkan render engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management.
-coverImage: /images/aegix/aegix-helmets.webp
+coverImage: /images/aegis/helmets.webp
 images: 
-    - /images/aegix/aegix-helmets.webp
-    - /images/aegix/aegix-sponza.webp
-    - /images/aegix/aegix-lights.webp
-    - /images/aegix/aegix-ui.webp
-    - /images/aegix/aegix-metal-roughness.webp
+    - /images/aegis/helmets.webp
+    - /images/aegis/sponza.webp
+    - /images/aegis/lights.webp
+    - /images/aegis/ui.webp
+    - /images/aegis/metal-roughness.webp
 tags: 
     - C++20
     - Vulkan
@@ -18,7 +18,7 @@ tags:
     - ImGUI
     - stb
     - tinyobjloader
-repo: https://github.com/chFleschutz/aegix-engine
+repo: https://github.com/chFleschutz/aegis-engine
 sortPriority: 99
 ---
 
@@ -29,15 +29,15 @@ sortPriority: 99
 
 ## Overview
 
-Aegix Engine is a custom-built render engine I created to explore low-level graphics programming and render engine architecture. It serves as a foundation for experimenting with advanced rendering techniques and engine systems like ECS, editor tools and multipass rendering.
+Aegis Engine is a custom-built render engine I created to explore low-level graphics programming and render engine architecture. It serves as a foundation for experimenting with advanced rendering techniques and engine systems like ECS, editor tools and multipass rendering.
 
 The project originally started as research for my bachelor’s thesis on Vulkan rendering and I continued to expand it with features I encountered at university and online. While it's not a full production engine, it implements many modern rendering techniques and serves as a sandbox for experimenting with new ideas.
 
-The core rendering systems are contained within Aegix Engine, while smaller independent modules are split into their own libraries:
+The core rendering systems are contained within Aegis Engine, while smaller independent modules are split into their own libraries:
 
-- [`aegix-log`](https://github.com/chFleschutz/aegix-log) - Lightweight logging system
-- [`aegix-gltf`](https://github.com/chFleschutz/aegix-gltf) - Custom GLTF model loader
-- [`aegix-assets`](https://github.com/chFleschutz/aegix-assets) - Collection of sample assets
+- [`aegis-log`](https://github.com/chFleschutz/aegis-log) - Lightweight logging system
+- [`aegis-gltf`](https://github.com/chFleschutz/aegis-gltf) - Custom GLTF model loader
+- [`aegis-assets`](https://github.com/chFleschutz/aegis-assets) - Collection of sample assets
 
 ## Features
 
@@ -60,15 +60,15 @@ The engine features a physically based rendering (PBR) pipeline that produces re
 This integrates naturally with the deferred rendering pipeline. Instead of computing the lighting during object rendering, the material properties are written into the **G‑Buffer**, which creates a set of images that store per‑pixel surface attributes, shown in the images below:
 
 <CarouselImage images={[
-    '/images/aegix/aegix-pbr-albedo.webp',
-    '/images/aegix/aegix-pbr-ao.webp',
-    '/images/aegix/aegix-pbr-metallic.webp',
-    '/images/aegix/aegix-pbr-roughness.webp',
+    '/images/aegis/aegis-pbr-albedo.webp',
+    '/images/aegis/aegis-pbr-ao.webp',
+    '/images/aegis/aegis-pbr-metallic.webp',
+    '/images/aegis/aegis-pbr-roughness.webp',
 ]}/>
 
 In a subsequent stage, a compute shader combines these buffers to calculate the final lit image:
 
-![PBR Lit](/images/aegix/aegix-pbr-lit.webp)
+![PBR Lit](/images/aegis/aegis-pbr-lit.webp)
 
 The PBR lighting model splits light into diffuse (soft light) and specular (shiny reflections), controlled by the material’s roughness. Diffuse reflection is modeled using a simple Lambertian term, while specular reflection is handled using the more complex **Cook‑Torrance BRDF** approximation.
 
@@ -88,7 +88,7 @@ To solve this, I implemented a custom framegraph system that:
 
 For example, when rendering a frame, the framegraph ensures that the **Geometry pass** runs before the **Deferred Lighting pass**, which then feeds into **post‑processing effects** like bloom and tone mapping, all without manually sorting passes or wiring up barriers.
 
-![Framegraph Example](/images/aegix/framegraph-example.webp)
+![Framegraph Example](/images/aegis/framegraph-example.webp)
 
 This design makes the engine very scalable and extensible. Adding a new effect (like SSAO) only requires specifying its inputs and outputs and the framegraph takes care of scheduling it correctly.
 
