@@ -1,20 +1,17 @@
 <div class="about">
 	<div class="about-text">
-		<h2 class="text-gradient">About me</h2>
+		<h1 class="text-gradient">About me</h1>
 		<p>
-			I'm currently completing my Master's degree in <strong
+			I'm a software engineer with a Master's degree in <strong
 				>Game Engineering and Visual Computing</strong
-			> at the University of Applied Sciences Kempten.
+			> from the University of Applied Sciences Kempten.
 		</p>
 		<p>
 			My areas of interest are C++ programming, game development and computer graphics, with a
-			particular focus on real-time rendering. This has led me to develop my own Vulkan-based game
+			particular focus on real-time rendering. This led me to develop my own Vulkan-based game
 			engine and gain experience with Unreal Engine.
 		</p>
-		<p>
-			My Master's thesis covers <strong>GPU-Driven Rendering with Mesh Shaders</strong> and is set to
-			finish in early 2026.
-		</p>
+		<p>My Master's thesis covered <strong>GPU-Driven Rendering with Mesh Shaders</strong>.</p>
 	</div>
 	<img class="about-image" src="/images/about/portrait.webp" alt="" />
 </div>
@@ -35,7 +32,7 @@
 		padding-bottom: 1rem;
 	}
 
-	.about-text h2 {
+	.about-text h1 {
 		margin-bottom: 2rem;
 	}
 

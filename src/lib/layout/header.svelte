@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
-	let currentPath = $derived($page.url.pathname);
+	let currentPath = $derived(page.url.pathname);
 </script>
 
 <header>
 	<div class="header-container">
 		<a href="/">
-			<h1>Christoph<br />Fleschutz</h1>
+			<span class="site-title">Christoph<br />Fleschutz</span>
 		</a>
 		<nav>
 			<a href="/" class="hover-effect" class:text-gradient={currentPath === '/'}> home </a>

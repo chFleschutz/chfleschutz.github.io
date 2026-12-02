@@ -21,11 +21,15 @@
 <div class="contact">
 	<h2 class="text-gradient">Let's Get In Touch</h2>
 	<p>If you have any questions feel free to contact me</p>
-	<span class="copied-message" class:visible={copied}>Copied</span>
-	<button class="email-container hover-effect" onclick={copyEmail} aria-label="Copy email">
-		<p>{email}</p>
-		<FontAwesomeIcon icon={faCopy} />
-	</button>
+	<span class="copied-message" class:visible={copied} role="status">
+		{copied ? 'Copied' : '\u00a0'}
+	</span>
+	<div class="email-container">
+		<a class="email-link" href="mailto:{email}">{email}</a>
+		<button class="copy-button hover-effect" onclick={copyEmail} aria-label="Copy email address">
+			<FontAwesomeIcon icon={faCopy} />
+		</button>
+	</div>
 	<LinkIcons />
 </div>
 
@@ -41,17 +45,25 @@
 	.email-container {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		cursor: pointer;
-		padding: 0.75rem 2rem;
+		gap: 0.5rem;
+		padding: 0.25rem 0.5rem 0.25rem 2rem;
 		margin: 0.5rem 0 2rem 0;
-		background-color: transparent;
 		border: 1px solid var(--color-text);
 		border-radius: 10px;
 	}
 
-	.email-container p {
-		margin: 0;
+	.email-link {
+		font-size: var(--font-size-medium);
+		font-weight: var(--font-weight-regular);
+		text-transform: none;
+	}
+
+	.email-link:hover {
+		text-decoration: underline;
+	}
+
+	.copy-button {
+		padding: 0.5rem 1rem;
 	}
 
 	.copied-message {
@@ -73,7 +85,11 @@
 		}
 
 		.email-container {
-			padding: 0.5rem 1.5rem;
+			padding: 0.25rem 0.25rem 0.25rem 1.5rem;
+		}
+
+		.email-link {
+			font-size: var(--font-size-base);
 		}
 	}
 </style>

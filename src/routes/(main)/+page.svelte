@@ -5,9 +5,19 @@
 	import Hero from '$lib/sections/hero.svelte';
 	import ProjectShowcase from '$lib/components/project-showcase.svelte';
 	import Contact from '$lib/sections/contact.svelte';
+	import Seo from '$lib/components/seo.svelte';
+	import type { Project } from '$lib/types';
+
+	interface Props {
+		data: { featured: Project[] };
+	}
+
+	let { data }: Props = $props();
 
 	let projectSection = $state<HTMLElement | null>();
 </script>
+
+<Seo />
 
 <div style="margin-top: -140px;">
 	<Hero />
@@ -27,25 +37,15 @@
 		<a href="/projects" class="section-button hover-effect">View More →</a>
 	</div>
 	<div class="project-list">
-		<ProjectShowcase
-			title="Aegis Engine"
-			description="A Vulkan render engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management."
-			link="/projects/aegis-engine"
-			image="/images/aegis/helmets.webp"
-		/>
-		<ProjectShowcase
-			title="Medical Visualization"
-			description="Visualizes CT scans with direct volume rendering and slice viewing using Qt and OpenGL."
-			link="/projects/medical-visualization"
-			image="/images/medical-vis/volume-render-phong.webp"
-			reversed={true}
-		/>
-		<ProjectShowcase
-			title="Dustveil"
-			description="A Horde shooter with co-op multiplayer, built in Unreal Engine 5 as a student team project."
-			link="/projects/dustveil"
-			image="/images/dustveil/dustveil-horde.webp"
-		/>
+		{#each data.featured as project, i (project.id)}
+			<ProjectShowcase
+				title={project.metadata.title}
+				description={project.metadata.description}
+				link="/projects/{project.id}"
+				image={project.metadata.coverImage}
+				reversed={i % 2 === 1}
+			/>
+		{/each}
 	</div>
 </section>
 <section style="margin-top: 15rem;">

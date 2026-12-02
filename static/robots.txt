@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chfleschutz.github.io/sitemap.xml

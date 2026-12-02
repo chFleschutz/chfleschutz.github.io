@@ -1,124 +1,181 @@
 <script lang="ts">
-	import * as THREE from 'three';
 	import { onMount } from 'svelte';
 
-	import vertexShader from '$shaders/sdf.vert';
-	import fragmentShader from '$shaders/sdf-iterations.frag';
+	import vertexSource from '$shaders/sdf.vert';
+	import fragmentSource from '$shaders/sdf-iterations.frag';
 
 	let canvas = $state<HTMLCanvasElement>();
-	let container = $state<HTMLDivElement>();
+
+	const targetFrameTime = 1 / 60;
+	const frameTimeTolerance = 0.002; // rAF intervals jitter around 16.7 ms
+	const mouseFollowSpeed = 3;
+
+	function compileShader(gl: WebGL2RenderingContext, type: number, source: string) {
+		const shader = gl.createShader(type);
+		if (!shader) return null;
+		gl.shaderSource(shader, source);
+		gl.compileShader(shader);
+		if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+			console.warn('Hero shader failed to compile:', gl.getShaderInfoLog(shader));
+			gl.deleteShader(shader);
+			return null;
+		}
+		return shader;
+	}
+
+	function createProgram(gl: WebGL2RenderingContext) {
+		const vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource);
+		const fragment = compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
+		const program = gl.createProgram();
+		if (!vertex || !fragment || !program) return null;
+
+		gl.attachShader(program, vertex);
+		gl.attachShader(program, fragment);
+		gl.linkProgram(program);
+		gl.deleteShader(vertex);
+		gl.deleteShader(fragment);
+		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+			console.warn('Hero shader failed to link:', gl.getProgramInfoLog(program));
+			gl.deleteProgram(program);
+			return null;
+		}
+		return program;
+	}
 
 	onMount(() => {
-		if (!canvas || !container) {
-			throw new Error('Canvas or container not found');
-		}
+		if (!canvas) return;
+		const el = canvas;
 
-		const context = canvas.getContext('webgl2');
-		if (!context) {
-			throw new Error('WebGL2 context not available');
-		}
+		// The background is decorative: without WebGL2 the hero simply has no animation.
+		const gl = el.getContext('webgl2');
+		if (!gl) return;
 
-		const aspect = canvas.clientWidth / canvas.clientHeight;
-		const scene = new THREE.Scene();
-		const camera = new THREE.PerspectiveCamera(75, aspect, 0.1, 1000);
-		const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
-		renderer.setSize(container.clientWidth, container.clientHeight);
-		renderer.setClearColor(0x000000, 0);
+		const program = createProgram(gl);
+		if (!program) return;
 
-		const geometry = new THREE.BufferGeometry();
-		geometry.setAttribute(
-			'position',
-			new THREE.BufferAttribute(
-				new Float32Array([
-					-1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0, 1.0, 0.0, -1.0, -1.0, 0.0, 1.0, 1.0, 0.0, -1.0, 1.0,
-					0.0
-				]),
-				3
-			)
-		);
-		const material = new THREE.ShaderMaterial({
-			glslVersion: THREE.GLSL3,
-			vertexShader,
-			fragmentShader,
-			uniforms: {
-				uTime: { value: 0 },
-				uResolution: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) },
-				uMouse: { value: new THREE.Vector2() }
+		// One triangle that covers the whole viewport
+		const vao = gl.createVertexArray();
+		const buffer = gl.createBuffer();
+		gl.bindVertexArray(vao);
+		gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+		const positionLocation = gl.getAttribLocation(program, 'position');
+		gl.enableVertexAttribArray(positionLocation);
+		gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+		gl.bindVertexArray(null);
+
+		const uTime = gl.getUniformLocation(program, 'uTime');
+		const uResolution = gl.getUniformLocation(program, 'uResolution');
+		const uMouse = gl.getUniformLocation(program, 'uMouse');
+
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const mouse = { x: 0, y: 0 };
+		const attraction = { x: 0, y: 0 };
+		let time = 0;
+		let visible = false;
+		let frame = 0;
+		let lastTimestamp = 0;
+		let accumulated = 0;
+
+		function resize() {
+			const width = el.clientWidth;
+			const height = el.clientHeight;
+			if (width === 0 || height === 0) return;
+			if (el.width !== width || el.height !== height) {
+				el.width = width;
+				el.height = height;
 			}
+		}
+
+		function draw() {
+			if (!gl) return;
+			gl.viewport(0, 0, el.width, el.height);
+			gl.clearColor(0, 0, 0, 0);
+			gl.clear(gl.COLOR_BUFFER_BIT);
+			gl.useProgram(program);
+			gl.bindVertexArray(vao);
+			gl.uniform1f(uTime, time);
+			gl.uniform2f(uResolution, el.width, el.height);
+			gl.uniform2f(uMouse, attraction.x, attraction.y);
+			gl.drawArrays(gl.TRIANGLES, 0, 3);
+		}
+
+		function tick(timestamp: number) {
+			frame = requestAnimationFrame(tick);
+
+			accumulated += (timestamp - lastTimestamp) / 1000;
+			lastTimestamp = timestamp;
+			if (accumulated < targetFrameTime - frameTimeTolerance) return; // fps cap
+
+			const deltaTime = Math.min(accumulated, 0.1); // Avoid too large deltas
+			accumulated = 0;
+
+			const t = Math.min(mouseFollowSpeed * deltaTime, 1);
+			attraction.x += (mouse.x - attraction.x) * t;
+			attraction.y += (mouse.y - attraction.y) * t;
+			time += deltaTime;
+
+			draw();
+		}
+
+		function start() {
+			if (frame) return;
+			lastTimestamp = performance.now();
+			accumulated = 0;
+			frame = requestAnimationFrame(tick);
+		}
+
+		function stop() {
+			cancelAnimationFrame(frame);
+			frame = 0;
+		}
+
+		// Only render while the hero is on screen. This also covers mobile, where the
+		// canvas is hidden with display: none and never intersects.
+		const intersection = new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting;
+			if (!visible) return stop();
+
+			resize();
+			if (reducedMotion) draw();
+			else start();
 		});
-		const plane = new THREE.Mesh(geometry, material);
-		scene.add(plane);
+		intersection.observe(el);
 
-		camera.position.z = 5;
+		const resizeObserver = new ResizeObserver(() => {
+			resize();
+			if (visible) draw();
+		});
+		resizeObserver.observe(el);
 
-		let mouse = new THREE.Vector2();
-		let attractionPoint = new THREE.Vector2();
-		const clock = new THREE.Clock();
-		const targetFrameTime = 1 / 60;
-		let accumulatedDelta = 0;
-
-		function animate() {
-			requestAnimationFrame(animate);
-
-			accumulatedDelta += clock.getDelta();
-			if (accumulatedDelta < targetFrameTime) {
-				return; // Skip rendering due to fps cap
-			}
-
-			const deltaTime = Math.min(accumulatedDelta, 0.1); // Avoid too large deltas
-			accumulatedDelta = 0;
-
-			attractionPoint.lerp(mouse, 3 * deltaTime);
-			material.uniforms.uMouse.value = attractionPoint;
-			material.uniforms.uTime.value += deltaTime;
-
-			renderer.render(scene, camera);
-		}
-		requestAnimationFrame(animate);
-
-		// Resize
-		const onResize = () => {
-			if (!container || !canvas) return;
-
-			renderer.setSize(container.clientWidth, container.clientHeight);
-			material.uniforms.uResolution.value.set(container.clientWidth, container.clientHeight);
-		};
-		window.addEventListener('resize', onResize);
-
-		// Mouse position
 		const onMouseMove = (event: MouseEvent) => {
-			if (!canvas) return;
-
-			const rect = canvas.getBoundingClientRect();
-			mouse = new THREE.Vector2(
-				((event.clientX - rect.left) / rect.width) * 2 - 1,
-				-((event.clientY - rect.top) / rect.height) * 2 + 1
-			);
-			// Clamp mouse position
-			mouse.x = Math.min(Math.max(mouse.x, -1), 1);
-			mouse.y = Math.min(Math.max(mouse.y, -1), 1);
+			const rect = el.getBoundingClientRect();
+			const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+			const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+			mouse.x = Math.min(Math.max(x, -1), 1);
+			mouse.y = Math.min(Math.max(y, -1), 1);
 		};
-		window.addEventListener('mousemove', onMouseMove);
+		if (!reducedMotion) window.addEventListener('mousemove', onMouseMove);
 
 		return () => {
-			window.removeEventListener('resize', onResize);
+			stop();
+			intersection.disconnect();
+			resizeObserver.disconnect();
 			window.removeEventListener('mousemove', onMouseMove);
-			renderer.dispose();
+			gl.deleteBuffer(buffer);
+			gl.deleteVertexArray(vao);
+			gl.deleteProgram(program);
+			gl.getExtension('WEBGL_lose_context')?.loseContext();
 		};
 	});
 </script>
 
-<div class="three-container" bind:this={container}>
-	<canvas bind:this={canvas}></canvas>
-</div>
+<canvas bind:this={canvas} aria-hidden="true"></canvas>
 
 <style>
-	.three-container {
-		width: 100%;
-		height: 100%;
-	}
-
 	canvas {
 		display: block;
+		width: 100%;
+		height: 100%;
 	}
 </style>

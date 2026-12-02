@@ -5,8 +5,8 @@
 
 <div class="hero">
 	<div class="hero-text">
-		<h2 class="text-gradient">Hi, I'm Christoph</h2>
-		<p>I'm a Master's student specializing in C++ development and GPU programming</p>
+		<h1 class="text-gradient">Hi, I'm Christoph</h1>
+		<p>I'm a software engineer specializing in C++ development and GPU programming</p>
 		<LinkIcons />
 	</div>
 	<div class="sdf">
@@ -33,7 +33,7 @@
 		align-items: center;
 	}
 
-	.hero-text h2 {
+	.hero-text h1 {
 		font-size: 3.5rem;
 	}
 

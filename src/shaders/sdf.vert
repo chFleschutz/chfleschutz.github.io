@@ -1,7 +1,9 @@
-varying vec3 vPosition;
+#version 300 es
+
+// Fullscreen triangle, see sdf.svelte
+in vec2 position;
 
 void main()
 {
-    vPosition = position;
-    gl_Position = vec4(position, 1.0);
+    gl_Position = vec4(position, 0.0, 1.0);
 }

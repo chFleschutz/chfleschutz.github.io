@@ -19,6 +19,7 @@ tags:
   - stb
   - tinyobjloader
 repo: https://github.com/chFleschutz/aegis-engine
+featured: true
 sortPriority: 99
 ---
 

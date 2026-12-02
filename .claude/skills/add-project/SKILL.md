@@ -18,15 +18,16 @@ from `ProjectMetadata` in `src/lib/types.ts`:
 ```yaml
 ---
 title: My Project
-description: One sentence, shown on the project card and the Showcase.
-coverImage: /images/<slug>/cover.webp # card thumbnail (required: the fallback image is missing)
+description: One sentence, shown on the project card, the Showcase and link previews.
+coverImage: /images/<slug>/cover.webp # card thumbnail and link preview image (falls back to images[0])
 images: # carousel at the top of the project page
   - /images/<slug>/shot1.webp
 tags:
   - C++
 repo: https://github.com/chFleschutz/<repo> # optional, adds a "Visit Repo" button
 sortPriority: 50 # higher is listed first on /projects; current range is 10 to 99
-hidden: false # true hides it from /projects, so no page is prerendered
+hidden: false # true hides it from /projects and the sitemap, and its URL returns 404
+featured: false # true shows it in the home page Showcase
 ---
 ```
 
@@ -63,14 +64,14 @@ have, such as the tech stack, team size or role. Don't make them up.
 
 ## 4. Home page Showcase (only if featuring the project)
 
-The three featured projects on the home page are written by hand in
-`src/routes/(main)/+page.svelte` as `<ProjectShowcase title description link image reversed />`.
-They don't read frontmatter, so update the copy there too when a featured project's title,
-description or image changes. Alternate `reversed={true}` on every second entry.
+The home page Showcase lists every project with `featured: true`, in `sortPriority` order, using
+its `title`, `description` and `coverImage`. The image side alternates automatically. Keep it at
+three projects: to feature a new one, set `featured: true` on it and remove it from another.
 
 ## 5. Check
 
 1. Run `node .claude/skills/add-project/scripts/check-projects.mjs`. It checks required fields,
-   that every referenced image exists in `static/`, and that Showcase links work. Fix all errors.
+   that every referenced image exists in `static/`, and the number of featured projects. Fix all
+   errors.
 2. Then follow the `verify-site` skill (`.claude/skills/verify-site/SKILL.md`), and look at the new
    page and the `/projects` grid in the preview.

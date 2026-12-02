@@ -5,19 +5,30 @@
 		image?: string;
 		imagePosition?: string;
 		description?: string;
+		/** Defer loading the image; leave off for cards visible on first paint */
+		lazy?: boolean;
 	}
 
 	let {
 		title = 'Project Title',
 		link = '/',
-		image = '/textures/planet.png',
+		image,
 		imagePosition = 'center',
-		description = ''
+		description = '',
+		lazy = false
 	}: Props = $props();
 </script>
 
 <a href={link} class="project-card">
-	<img src={image} alt="{title} Image" style="object-position: {imagePosition};" />
+	{#if image}
+		<img
+			src={image}
+			alt=""
+			loading={lazy ? 'lazy' : 'eager'}
+			decoding="async"
+			style="object-position: {imagePosition};"
+		/>
+	{/if}
 	<h3>{title}</h3>
 	{#if description && description.length > 0}
 		<p>{description}</p>

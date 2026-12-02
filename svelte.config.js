@@ -15,8 +15,13 @@ const config = {
 		adapter: adapter({
 			pages: 'build',
 			assets: 'build',
-			fallback: null
-		})
+			// GitHub Pages serves 404.html for unknown paths; it renders the site's error page
+			fallback: '404.html'
+		}),
+		prerender: {
+			// The sitemap isn't linked from any page, so the crawler wouldn't find it
+			entries: ['*', '/sitemap.xml']
+		}
 	}
 };
 

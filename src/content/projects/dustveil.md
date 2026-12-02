@@ -16,6 +16,7 @@ tags:
   - Multiplayer
   - Scrum
 repo: https://gitlab.com/chFleschutz/dustveil
+featured: true
 sortPriority: 98
 ---
 

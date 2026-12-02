@@ -68,5 +68,6 @@ description if the scope changed.
 ## 5. After opening
 
 Give the user the PR link. Don't merge it, don't enable auto-merge, and don't push to `main`.
-Merging deploys the site and is the owner's call. GitHub Actions only runs on `main`, so the PR has
-no CI checks and your local verification is the only check before merge.
+Merging deploys the site and is the owner's call. The CI workflow runs lint, type check, build and
+the project checker on the PR, but it can't do the visual check, so your preview verification still
+matters.
