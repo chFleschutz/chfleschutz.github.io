@@ -8,10 +8,6 @@
 	let { children }: Props = $props();
 </script>
 
-<svelte:head>
-	<title>Christoph Fleschutz</title>
-</svelte:head>
-
 <div class="page">
 	<Header />
 	<main>

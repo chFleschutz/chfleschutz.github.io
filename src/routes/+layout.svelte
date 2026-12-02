@@ -2,6 +2,11 @@
 	import { config } from '@fortawesome/fontawesome-svg-core';
 	import '@fortawesome/fontawesome-svg-core/styles.css';
 
+	// Self-hosted, so no request goes to Google Fonts
+	import '@fontsource/montserrat/300.css';
+	import '@fontsource/montserrat/400.css';
+	import '@fontsource/montserrat/700.css';
+
 	import '$styles/app.css';
 	import '$styles/markdown.css';
 
@@ -14,14 +19,5 @@
 
 	let { children }: Props = $props();
 </script>
-
-<svelte:head>
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link
-		rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap"
-	/>
-</svelte:head>
 
 {@render children?.()}

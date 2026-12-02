@@ -14,6 +14,7 @@ tags:
   - Qt
   - OpenGl
 repo: https://github.com/chFleschutz/medical-visualization
+featured: true
 sortPriority: 97
 ---
 

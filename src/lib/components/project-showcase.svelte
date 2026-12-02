@@ -9,19 +9,21 @@
 
 	let {
 		title = 'Project Title',
-		description = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+		description = '',
 		link = '/',
-		image = '/textures/planet.png',
+		image,
 		reversed = false
 	}: Props = $props();
 </script>
 
 <a href={link} class="showcase" class:reversed aria-label="{title} Project Showcase">
 	<div class="image-container">
-		<img src={image} alt="{title} Image" />
+		{#if image}
+			<img src={image} alt="" loading="lazy" decoding="async" />
+		{/if}
 	</div>
 	<div class="details-container" class:reversed>
-		<h2>{title}</h2>
+		<h3>{title}</h3>
 		<p class="details-text">{description}</p>
 		<p class="details-button text-gradient">View Project →</p>
 	</div>
@@ -69,8 +71,9 @@
 		padding-left: 2rem;
 	}
 
-	.details-container h2 {
-		margin-bottom: 1rem;
+	.details-container h3 {
+		font-size: var(--font-size-large);
+		margin: 0 0 1rem;
 	}
 
 	.details-text {

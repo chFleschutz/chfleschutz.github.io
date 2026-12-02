@@ -4,6 +4,8 @@
 
 	interface Props {
 		images?: string[];
+		/** Project title, used for the image alt text */
+		title?: string;
 		options?: EmblaOptionsType;
 		optionsThumbs?: EmblaOptionsType;
 		plugins?: EmblaPluginType[];
@@ -11,6 +13,7 @@
 
 	let {
 		images = [],
+		title = 'Project',
 		options = { loop: false },
 		optionsThumbs = {
 			loop: false,
@@ -53,7 +56,7 @@
 		<div class="embla-container">
 			{#each images as image, i}
 				<div class="embla-slide">
-					<img src={image} alt="Image {i + 1}" />
+					<img src={image} alt="{title} screenshot {i + 1} of {images.length}" decoding="async" />
 				</div>
 			{/each}
 		</div>
@@ -69,9 +72,11 @@
 					<button
 						class="embla-slide thumb-slide"
 						class:is-selected={i === selectedIndex}
+						aria-label="Show screenshot {i + 1} of {images.length}"
+						aria-current={i === selectedIndex}
 						onclick={() => onThumbClick(i)}
 					>
-						<img src={image} alt="Thumbnail {i + 1}" />
+						<img src={image} alt="" decoding="async" />
 					</button>
 				{/each}
 			</div>

@@ -1,34 +1,36 @@
 <script lang="ts">
 	import ProjectCard from '$lib/components/project-card.svelte';
-	import type { ProjectMetadata } from '$lib/types';
+	import Seo from '$lib/components/seo.svelte';
+	import type { Project } from '$lib/types';
 
 	interface Props {
-		data: {
-			projects: {
-				id: string;
-				metadata: ProjectMetadata;
-			}[];
-		};
+		data: { projects: Project[] };
 	}
 
 	let { data }: Props = $props();
 </script>
 
+<Seo
+	title="Projects"
+	description="Rendering, engine and game projects by Christoph Fleschutz, built with C++, Vulkan, OpenGL, Unreal Engine and Unity."
+/>
+
 <div class="fullpage-container">
 	<div class="projects-header">
-		<h2 class="text-gradient">Projects</h2>
+		<h1 class="text-gradient">Projects</h1>
 		<p>Explore my most notable projects and contributions.</p>
 		<p>
 			View more on my <a href="https://github.com/chFleschutz" target="_blank">GitHub Profile</a>.
 		</p>
 	</div>
 	<div class="projects-list">
-		{#each data.projects as project}
+		{#each data.projects as project, i (project.id)}
 			<ProjectCard
 				title={project.metadata.title}
 				link={`/projects/${project.id}`}
 				image={project.metadata.coverImage}
 				description={project.metadata.description}
+				lazy={i >= 2}
 			/>
 		{/each}
 	</div>
@@ -52,7 +54,7 @@
 			margin: 2rem 0;
 		}
 
-		h2 {
+		h1 {
 			width: 100%;
 		}
 

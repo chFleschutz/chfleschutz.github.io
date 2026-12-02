@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import Header from '$lib/layout/header.svelte';
+	import Seo from '$lib/components/seo.svelte';
 
 	const quote = ['Ups!', 'Tja!', 'Hoppla!', '(╯°□°)╯︵ ┻━┻', '¯\\_(ツ)_/¯'];
 
@@ -11,6 +12,8 @@
 		console.log(`Error page loaded: ${randomQuote}`);
 	});
 </script>
+
+<Seo title="Error {page.status}" noindex />
 
 <div class="error-page">
 	<Header />

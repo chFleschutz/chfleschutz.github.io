@@ -58,3 +58,7 @@ Aliases: `$lib`, `$styles`, `$shaders`, `$content` (see `vite.config.ts`).
 - URLs are root-relative (`/images/...`, `/projects`), without `$app/paths` `base`. This works only
   because the site is served at the domain root.
 - Pages are prerendered by crawling links, so a page nothing links to isn't built.
+- A new top-level page needs `<Seo title="..." />` (`$lib/components/seo.svelte`) and an entry in
+  `src/routes/sitemap.xml/+server.ts`. Absolute URLs come from `SITE_URL` in `$lib/site.ts`.
+- `build/404.html` is a client-rendered fallback, so any bundled route can render through it. That's
+  why `[projectId]/+page.ts` returns 404 for hidden projects.

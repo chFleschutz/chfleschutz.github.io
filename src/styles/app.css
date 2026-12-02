@@ -29,17 +29,19 @@ body {
 	margin: 0;
 }
 
-h1 {
-	font-size: var(--font-size-medium);
-	font-weight: var(--font-weight-bold);
-	text-transform: uppercase;
-	margin: 0;
-}
-
+h1,
 h2 {
 	font-size: var(--font-size-large);
 	font-weight: var(--font-weight-bold);
 	margin: 0;
+}
+
+/* Name in the page header (not a heading, each page has its own h1) */
+.site-title {
+	display: block;
+	font-size: var(--font-size-medium);
+	font-weight: var(--font-weight-bold);
+	text-transform: uppercase;
 }
 
 h3 {

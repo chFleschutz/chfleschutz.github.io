@@ -2,6 +2,7 @@
 	import type { SvelteComponent } from 'svelte';
 	import type { ProjectMetadata } from '$lib/types';
 	import CarouselImage from '$lib/components/carousel-image.svelte';
+	import Seo from '$lib/components/seo.svelte';
 
 	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
 	import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
@@ -17,13 +18,16 @@
 	let { data }: Props = $props();
 </script>
 
-<svelte:head>
-	<title>{data.meta.title}</title>
-</svelte:head>
+<Seo
+	title={data.meta.title}
+	description={data.meta.description}
+	image={data.meta.coverImage || data.meta.images?.[0]}
+	type="article"
+/>
 
 <article>
 	<div class="page-heading">
-		<h2 class="text-gradient">{data.meta.title}</h2>
+		<h1 class="text-gradient">{data.meta.title}</h1>
 		{#if data.meta.repo}
 			<a href={data.meta.repo} target="_blank" class="repo-link hover-effect">
 				<span>Visit Repo</span>
@@ -39,7 +43,7 @@
 		</div>
 	{/if}
 	{#if data.meta.images}
-		<CarouselImage images={data.meta.images} />
+		<CarouselImage images={data.meta.images} title={data.meta.title} />
 	{/if}
 	<div class="markdown">
 		<data.content />

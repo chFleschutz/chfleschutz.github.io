@@ -13,7 +13,7 @@
 
 <header>
 	<a href="/">
-		<h1>Christoph<br />Fleschutz</h1>
+		<span class="site-title">Christoph<br />Fleschutz</span>
 	</a>
 	<button onclick={goBack} class="back-link hover-effect">
 		<FontAwesomeIcon icon={faAngleLeft} />
