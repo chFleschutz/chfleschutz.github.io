@@ -4,11 +4,11 @@
 
 	interface Props {
 		data: {
-		projects: {
-			id: string;
-			metadata: ProjectMetadata;
-		}[];
-	};
+			projects: {
+				id: string;
+				metadata: ProjectMetadata;
+			}[];
+		};
 	}
 
 	let { data }: Props = $props();

@@ -1,28 +1,28 @@
 <script lang="ts">
-    const currentYear = new Date().getFullYear();
+	const currentYear = new Date().getFullYear();
 </script>
 
 <footer>
 	<p>Created by me &copy {currentYear}</p>
-    <div class="gradient"></div>
+	<div class="gradient"></div>
 </footer>
 
 <style>
 	footer {
 		width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 	}
 
 	footer p {
 		color: var(--color-inactive);
 	}
 
-    .gradient {
-        width: 100%;
-        height: 0.7rem;
-        z-index: -1;
-        background: linear-gradient(90deg, var(--color-primary) 5%, var(--color-accent) 95%);
-    }
+	.gradient {
+		width: 100%;
+		height: 0.7rem;
+		z-index: -1;
+		background: linear-gradient(90deg, var(--color-primary) 5%, var(--color-accent) 95%);
+	}
 </style>

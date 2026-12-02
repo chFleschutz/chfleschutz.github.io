@@ -2,22 +2,22 @@
 title: Aegis Engine
 description: A Vulkan render engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management.
 coverImage: /images/aegis/helmets.webp
-images: 
-    - /images/aegis/helmets.webp
-    - /images/aegis/sponza.webp
-    - /images/aegis/lights.webp
-    - /images/aegis/ui.webp
-    - /images/aegis/metal-roughness.webp
-tags: 
-    - C++20
-    - Vulkan
-    - CMake
-    - EnTT
-    - GLFW
-    - GLM
-    - ImGUI
-    - stb
-    - tinyobjloader
+images:
+  - /images/aegis/helmets.webp
+  - /images/aegis/sponza.webp
+  - /images/aegis/lights.webp
+  - /images/aegis/ui.webp
+  - /images/aegis/metal-roughness.webp
+tags:
+  - C++20
+  - Vulkan
+  - CMake
+  - EnTT
+  - GLFW
+  - GLM
+  - ImGUI
+  - stb
+  - tinyobjloader
 repo: https://github.com/chFleschutz/aegis-engine
 sortPriority: 99
 ---
@@ -25,7 +25,6 @@ sortPriority: 99
 <script>
 	import CarouselImage from '$lib/components/carousel-image.svelte';
 </script>
-
 
 ## Overview
 
@@ -42,28 +41,26 @@ The core rendering systems are contained within Aegis Engine, while smaller inde
 ## Features
 
 - **Entity Component System (ECS)** - Scene management with EnTT
-- **GLTF & OBJ Loading** - Custom 3D model loading 
+- **GLTF & OBJ Loading** - Custom 3D model loading
 - **Framegraph** - Multipass rendering with automatic render pass sorting
 - **Deferred Rendering** - Improved lighting performance
-- **Physically Based Rendering (PBR)** - Realistic lighting and materials 
+- **Physically Based Rendering (PBR)** - Realistic lighting and materials
 - **HDR Rendering and Tone Mapping** - Enables wider color range for more visible details
 - **Screen Space Ambient Occlusion (SSAO)** - Subtle shadows in crevices for improved depth perception
 - **Physically Based Bloom** - Glow effect around bright areas using convolution
 - **Editor UI** - Debugging and scene manipulation tools using ImGui and ImGuizmo
 
-
-
-## Physically Based Rendering 
+## Physically Based Rendering
 
 The engine features a physically based rendering (PBR) pipeline that produces realistic materials compared to older shading models like Phong. I implemented a metallic‑roughness workflow, where each material is defined by its **albedo**, **ambient-occlusion**, **metallic** and **roughness** properties.
 
 This integrates naturally with the deferred rendering pipeline. Instead of computing the lighting during object rendering, the material properties are written into the **G‑Buffer**, which creates a set of images that store per‑pixel surface attributes, shown in the images below:
 
 <CarouselImage images={[
-    '/images/aegis/pbr-albedo.webp',
-    '/images/aegis/pbr-ao.webp',
-    '/images/aegis/pbr-metallic.webp',
-    '/images/aegis/pbr-roughness.webp',
+'/images/aegis/pbr-albedo.webp',
+'/images/aegis/pbr-ao.webp',
+'/images/aegis/pbr-metallic.webp',
+'/images/aegis/pbr-roughness.webp',
 ]}/>
 
 In a subsequent stage, a compute shader combines these buffers to calculate the final lit image:
@@ -73,8 +70,6 @@ In a subsequent stage, a compute shader combines these buffers to calculate the 
 The PBR lighting model splits light into diffuse (soft light) and specular (shiny reflections), controlled by the material’s roughness. Diffuse reflection is modeled using a simple Lambertian term, while specular reflection is handled using the more complex **Cook‑Torrance BRDF** approximation.
 
 One significant challenge was achieving good looking results for highly reflective surfaces such as metals and glass. Without additional data, these appear black with only sharp highlights. To solve this, I integrated **image‑based lighting (IBL)** using environment maps, which provide realistic reflections and greatly improve the look of reflective materials.
-
-
 
 ## Framegraph
 
@@ -92,10 +87,8 @@ For example, when rendering a frame, the framegraph ensures that the **Geometry 
 
 This design makes the engine very scalable and extensible. Adding a new effect (like SSAO) only requires specifying its inputs and outputs and the framegraph takes care of scheduling it correctly.
 
-
-
 ## Lessons Learned
 
-Working directly with Vulkan was both rewarding and challenging. Its explicit control forces you to think carefully about every detail, especially memory management and synchronization, with no “magic” happening behind the scenes. While this made the learning curve steep and mistakes easy, it also gave me a much deeper understanding of how modern graphics pipelines really work. Designing systems like the framegraph pushed me to solve problems that normally stay hidden when using higher‑level engines. 
+Working directly with Vulkan was both rewarding and challenging. Its explicit control forces you to think carefully about every detail, especially memory management and synchronization, with no “magic” happening behind the scenes. While this made the learning curve steep and mistakes easy, it also gave me a much deeper understanding of how modern graphics pipelines really work. Designing systems like the framegraph pushed me to solve problems that normally stay hidden when using higher‑level engines.
 
 Overall, this project gave me a bunch of practical experience with GPU resource management, debugging graphics pipelines, and creating complex systems in a modular way. These lessons continue to influence how I approach programming today.

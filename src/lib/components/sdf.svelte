@@ -75,7 +75,6 @@
 			renderer.render(scene, camera);
 		}
 		requestAnimationFrame(animate);
-		
 
 		// Resize
 		const onResize = () => {

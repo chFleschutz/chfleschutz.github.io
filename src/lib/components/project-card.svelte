@@ -32,7 +32,7 @@
 		flex-shrink: 0;
 		z-index: 1;
 		margin-bottom: 0.5rem;
-		transition: 
+		transition:
 			transform 0.3s ease,
 			z-index 0.1s ease;
 		will-change: transform, z-index;

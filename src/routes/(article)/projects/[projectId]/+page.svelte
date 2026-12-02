@@ -8,10 +8,10 @@
 
 	interface Props {
 		data: {
-		id: string;
-		meta: ProjectMetadata;
-		content: typeof SvelteComponent;
-	};
+			id: string;
+			meta: ProjectMetadata;
+			content: typeof SvelteComponent;
+		};
 	}
 
 	let { data }: Props = $props();

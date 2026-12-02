@@ -1,16 +1,16 @@
 ---
-title: Bachelor Thesis 
+title: Bachelor Thesis
 description: Implemented a Vulkan renderer for an OpenGL based framework by creating an abstract rendering interface.
-tags: 
-    - C++
-    - Qt
-    - OpenGl
-    - Vulkan
+tags:
+  - C++
+  - Qt
+  - OpenGl
+  - Vulkan
 coverImage: /images/bachelor-thesis/shadow-map.webp
-images: 
-    - /images/bachelor-thesis/shadow-map.webp
-    - /images/bachelor-thesis/solar-system.png
-    - /images/bachelor-thesis/coloseum.webp
+images:
+  - /images/bachelor-thesis/shadow-map.webp
+  - /images/bachelor-thesis/solar-system.png
+  - /images/bachelor-thesis/coloseum.webp
 sortPriority: 60
 ---
 

@@ -6,7 +6,7 @@
 	import '$styles/markdown.css';
 
 	// Prevent auto css injection of FontAwesome
-	config.autoAddCss = false; 
+	config.autoAddCss = false;
 
 	interface Props {
 		children?: import('svelte').Snippet;
