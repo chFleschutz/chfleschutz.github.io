@@ -13,8 +13,6 @@
 			throw new Error('Canvas or container not found');
 		}
 
-		const parent = canvas.parentElement;
-
 		const context = canvas.getContext('webgl2');
 		if (!context) {
 			throw new Error('WebGL2 context not available');
