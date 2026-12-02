@@ -11,5 +11,5 @@ export default defineConfig({
 			$shaders: '/src/shaders',
 			$content: '/src/content'
 		}
-	},
+	}
 });

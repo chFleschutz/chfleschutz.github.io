@@ -2,3 +2,9 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# GLSL shaders (Prettier has no GLSL parser)
+src/shaders/
+
+# Static assets
+static/

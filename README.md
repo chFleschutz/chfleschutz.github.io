@@ -1,38 +1,20 @@
-# sv
+# chfleschutz.github.io
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Source for my portfolio site at <https://chfleschutz.github.io/>, built with SvelteKit, Svelte 5,
+mdsvex and three.js, and prerendered into a static site for GitHub Pages.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```bash
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Development
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+npm install
+npm run dev       # dev server at http://localhost:5173
+npm run check     # type check
+npm run lint      # prettier + eslint
+npm run build     # static site in build/
+npm run preview   # serve the build locally
 ```
 
-## Building
+Pushing to `main` builds and deploys the site through GitHub Actions.
 
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Project pages live in `src/content/projects/*.md`, with their images in `static/images/`.
+See [AGENTS.md](AGENTS.md) for the project structure and conventions.

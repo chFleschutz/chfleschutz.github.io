@@ -40,17 +40,17 @@
 
 	.error-content h1 {
 		font-size: 6rem;
-        margin: 1.5rem 0;
+		margin: 1.5rem 0;
 	}
 
 	.error-content p {
 		font-size: 1.75rem;
-        margin: 0.25rem 0;
+		margin: 0.25rem 0;
 	}
 
 	.error-content a {
 		font-size: 1.5rem;
-        text-transform: none;
+		text-transform: none;
 		border: 1px solid var(--color-primary);
 		border-radius: 10px;
 		padding: 1rem 2rem;
