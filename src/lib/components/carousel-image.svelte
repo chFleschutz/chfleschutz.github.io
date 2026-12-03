@@ -9,6 +9,8 @@
 		options?: EmblaOptionsType;
 		optionsThumbs?: EmblaOptionsType;
 		plugins?: EmblaPluginType[];
+		/** view-transition-name for the first image, so a project card image morphs into it */
+		transitionName?: string;
 	}
 
 	let {
@@ -20,7 +22,8 @@
 			dragFree: true,
 			containScroll: 'keepSnaps'
 		},
-		plugins = []
+		plugins = [],
+		transitionName
 	}: Props = $props();
 
 	let emblaMain: EmblaCarouselType;
@@ -56,7 +59,13 @@
 		<div class="embla-container">
 			{#each images as image, i}
 				<div class="embla-slide">
-					<img src={image} alt="{title} screenshot {i + 1} of {images.length}" decoding="async" />
+					<img
+						src={image}
+						alt="{title} screenshot {i + 1} of {images.length}"
+						decoding="async"
+						style:view-transition-class={i === 0 && transitionName ? 'project-image' : undefined}
+						style:view-transition-name={i === 0 ? transitionName : undefined}
+					/>
 				</div>
 			{/each}
 		</div>

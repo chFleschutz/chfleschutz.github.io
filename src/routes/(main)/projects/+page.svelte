@@ -31,6 +31,7 @@
 				image={project.metadata.coverImage}
 				description={project.metadata.description}
 				lazy={i >= 2}
+				transitionId={project.id}
 			/>
 		{/each}
 	</div>

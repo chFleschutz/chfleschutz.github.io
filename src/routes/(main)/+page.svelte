@@ -33,7 +33,7 @@
 </div>
 <section bind:this={projectSection}>
 	<div class="section-header">
-		<h2 class="section-title text-gradient">Showcase</h2>
+		<h2 class="section-title text-gradient reveal">Showcase</h2>
 		<a href="/projects" class="section-button hover-effect">View More →</a>
 	</div>
 	<div class="project-list">
@@ -44,6 +44,7 @@
 				link="/projects/{project.id}"
 				image={project.metadata.coverImage}
 				reversed={i % 2 === 1}
+				transitionId={project.id}
 			/>
 		{/each}
 	</div>

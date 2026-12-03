@@ -5,6 +5,7 @@
 	--color-text: #eaeaea;
 	--color-inactive: #7f8c8d;
 	--font-primary: 'Montserrat', sans-serif;
+	--font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 	--font-weight-light: 300;
 	--font-weight-regular: 400;
 	--font-weight-bold: 700;
@@ -42,6 +43,7 @@ h2 {
 	font-size: var(--font-size-medium);
 	font-weight: var(--font-weight-bold);
 	text-transform: uppercase;
+	view-transition-name: site-title; /* Stays put during page transitions */
 }
 
 h3 {
@@ -116,4 +118,63 @@ button {
 
 .hover-effect:hover {
 	transform: translateY(-3px);
+}
+
+/* Page transitions (see onNavigate in routes/+layout.svelte) */
+@keyframes page-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(1.5rem);
+	}
+}
+
+::view-transition-old(root) {
+	animation: page-fade-out 0.2s ease both;
+}
+
+::view-transition-new(root) {
+	animation: page-fade-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
+}
+
+::view-transition-group(*) {
+	animation-duration: 0.45s;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Project images change aspect ratio between card and page: crop instead of stretching */
+::view-transition-old(*.project-image),
+::view-transition-new(*.project-image) {
+	height: 100%;
+	object-fit: cover;
+	overflow: hidden;
+}
+
+/* Scroll-driven reveals: content fades and rises as it enters the viewport. Browsers without
+   scroll-driven animations, and anyone who prefers reduced motion, just see the content. */
+@keyframes reveal {
+	from {
+		opacity: 0;
+		translate: 0 3rem;
+		scale: 0.97;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.reveal {
+			animation: reveal linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 30%;
+		}
+
+		.reveal-late {
+			animation-range: entry 15% cover 40%;
+		}
+	}
 }

@@ -18,7 +18,7 @@
 	}
 </script>
 
-<div class="contact">
+<div class="contact reveal">
 	<h2 class="text-gradient">Let's Get In Touch</h2>
 	<p>If you have any questions feel free to contact me</p>
 	<span class="copied-message" class:visible={copied} role="status">
