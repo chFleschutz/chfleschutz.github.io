@@ -27,7 +27,9 @@
 
 <article>
 	<div class="page-heading">
-		<h1 class="text-gradient">{data.meta.title}</h1>
+		<h1 class="text-gradient" style:view-transition-name="project-title-{data.id}">
+			{data.meta.title}
+		</h1>
 		{#if data.meta.repo}
 			<a href={data.meta.repo} target="_blank" class="repo-link hover-effect">
 				<span>Visit Repo</span>
@@ -43,7 +45,11 @@
 		</div>
 	{/if}
 	{#if data.meta.images}
-		<CarouselImage images={data.meta.images} title={data.meta.title} />
+		<CarouselImage
+			images={data.meta.images}
+			title={data.meta.title}
+			transitionName="project-image-{data.id}"
+		/>
 	{/if}
 	<div class="markdown">
 		<data.content />

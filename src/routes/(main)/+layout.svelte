@@ -21,7 +21,9 @@
 		display: flex;
 		flex-direction: column;
 		min-height: 100vh;
-		overflow: hidden;
+		/* Clip the 100vw hero without becoming a scroll container (that would break the
+		   scroll-driven reveal animations, which track the page scroll) */
+		overflow-x: clip;
 	}
 
 	main {

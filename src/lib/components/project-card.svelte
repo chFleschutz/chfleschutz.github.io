@@ -7,6 +7,8 @@
 		description?: string;
 		/** Defer loading the image; leave off for cards visible on first paint */
 		lazy?: boolean;
+		/** Project id, names the image and title so they morph into the project page */
+		transitionId?: string;
 	}
 
 	let {
@@ -15,21 +17,55 @@
 		image,
 		imagePosition = 'center',
 		description = '',
-		lazy = false
+		lazy = false,
+		transitionId
 	}: Props = $props();
+
+	const maxTilt = 6; // degrees
+
+	let card = $state<HTMLAnchorElement>();
+
+	// Tilt towards the cursor and move the spotlight with it (mouse only)
+	function onPointerMove(event: PointerEvent) {
+		if (!card || event.pointerType !== 'mouse') return;
+		const rect = card.getBoundingClientRect();
+		const x = (event.clientX - rect.left) / rect.width;
+		const y = (event.clientY - rect.top) / rect.height;
+		card.style.setProperty('--spot-x', `${x * 100}%`);
+		card.style.setProperty('--spot-y', `${y * 100}%`);
+		card.style.setProperty('--tilt-x', `${(0.5 - y) * maxTilt}deg`);
+		card.style.setProperty('--tilt-y', `${(x - 0.5) * maxTilt}deg`);
+	}
+
+	function onPointerLeave() {
+		card?.style.setProperty('--tilt-x', '0deg');
+		card?.style.setProperty('--tilt-y', '0deg');
+	}
 </script>
 
-<a href={link} class="project-card">
+<a
+	href={link}
+	class="project-card reveal"
+	bind:this={card}
+	onpointermove={onPointerMove}
+	onpointerleave={onPointerLeave}
+>
 	{#if image}
-		<img
-			src={image}
-			alt=""
-			loading={lazy ? 'lazy' : 'eager'}
-			decoding="async"
-			style="object-position: {imagePosition};"
-		/>
+		<div class="image-container">
+			<img
+				src={image}
+				alt=""
+				loading={lazy ? 'lazy' : 'eager'}
+				decoding="async"
+				style:object-position={imagePosition}
+				style:view-transition-name={transitionId ? `project-image-${transitionId}` : undefined}
+				style:view-transition-class={transitionId ? 'project-image' : undefined}
+			/>
+		</div>
 	{/if}
-	<h3>{title}</h3>
+	<h3 style:view-transition-name={transitionId ? `project-title-${transitionId}` : undefined}>
+		{title}
+	</h3>
 	{#if description && description.length > 0}
 		<p>{description}</p>
 	{/if}
@@ -37,52 +73,111 @@
 
 <style>
 	.project-card {
+		--spot-x: 50%;
+		--spot-y: 0%;
+		--tilt-x: 0deg;
+		--tilt-y: 0deg;
+
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		flex-shrink: 0;
-		z-index: 1;
-		margin-bottom: 0.5rem;
+		padding: 0.75rem 0.75rem 1.25rem;
+		border-radius: 16px;
+		border: 1px solid rgba(255, 255, 255, 0.07);
+		background: rgba(255, 255, 255, 0.025);
+		transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
 		transition:
-			transform 0.3s ease,
-			z-index 0.1s ease;
-		will-change: transform, z-index;
-		transform-origin: center 60%;
+			transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+			background-color 0.3s ease;
 	}
 
-	.project-card:hover {
-		transform: scale(1.1);
-		z-index: 10;
+	/* Spotlight that follows the cursor */
+	.project-card::before,
+	.project-card::after {
+		content: '';
+		position: absolute;
+		inset: -1px;
+		border-radius: inherit;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.3s ease;
+	}
+
+	.project-card::before {
+		background: radial-gradient(
+			500px circle at var(--spot-x) var(--spot-y),
+			rgba(46, 204, 112, 0.14),
+			transparent 45%
+		);
+	}
+
+	/* Gradient border, lit near the cursor */
+	.project-card::after {
+		padding: 1.5px;
+		background: radial-gradient(
+			300px circle at var(--spot-x) var(--spot-y),
+			var(--color-accent),
+			var(--color-primary) 35%,
+			transparent 70%
+		);
+		mask:
+			linear-gradient(#000 0 0) content-box,
+			linear-gradient(#000 0 0);
+		mask-composite: exclude;
+	}
+
+	.project-card:hover::before,
+	.project-card:hover::after,
+	.project-card:focus-visible::after {
+		opacity: 1;
+	}
+
+	.project-card:focus-visible {
+		outline: none;
+	}
+
+	.image-container {
+		overflow: hidden;
+		border-radius: 10px;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: 200px;
+		object-fit: cover;
+		transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
 
 	.project-card:hover img {
-		box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+		scale: 1.06;
 	}
 
 	.project-card h3 {
-		margin-top: 0.5rem;
-		margin-bottom: 0.2rem;
+		width: fit-content;
+		margin: 1rem 0.25rem 0.3rem;
 	}
 
 	p {
 		text-transform: none;
-		margin: 0;
+		margin: 0 0.25rem;
+		color: rgba(234, 234, 234, 0.75);
 	}
 
-	img {
-		width: 100%;
-		height: 200px;
-		object-fit: cover;
-		object-position: center;
+	@media (prefers-reduced-motion: reduce) {
+		.project-card {
+			transform: none;
+		}
 	}
 
 	@media (max-width: 768px) {
 		.project-card {
 			width: 100%;
+			box-sizing: border-box;
 		}
 
 		img {
-			height: 300px;
+			height: 260px;
 		}
 	}
 </style>
