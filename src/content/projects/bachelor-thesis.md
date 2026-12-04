@@ -4,7 +4,7 @@ description: Implemented a Vulkan renderer for an OpenGL based framework by crea
 tags:
   - C++
   - Qt
-  - OpenGl
+  - OpenGL
   - Vulkan
 coverImage: /images/bachelor-thesis/shadow-map.webp
 images:
