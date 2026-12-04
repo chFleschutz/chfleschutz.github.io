@@ -15,7 +15,7 @@
 	description="Rendering, engine and game projects by Christoph Fleschutz, built with C++, Vulkan, OpenGL, Unreal Engine and Unity."
 />
 
-<div class="fullpage-container">
+<div class="fullpage-container projects-page">
 	<div class="projects-header">
 		<h1 class="text-gradient">Projects</h1>
 		<p>Explore my most notable projects and contributions.</p>
@@ -30,6 +30,7 @@
 				link={`/projects/${project.id}`}
 				image={project.metadata.coverImage}
 				description={project.metadata.description}
+				tags={project.metadata.tags}
 				lazy={i >= 2}
 				transitionId={project.id}
 			/>
@@ -38,6 +39,13 @@
 </div>
 
 <style>
+	/* Wider than the other pages, so the grid fits three columns on desktop */
+	.projects-page {
+		width: var(--main-width);
+		max-width: var(--main-max-width);
+		box-sizing: border-box;
+	}
+
 	.projects-header {
 		margin-top: 4rem;
 		margin-bottom: 2rem;
@@ -45,7 +53,7 @@
 
 	.projects-list {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 		gap: 2rem;
 	}
 

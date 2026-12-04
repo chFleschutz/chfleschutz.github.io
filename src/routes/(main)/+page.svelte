@@ -48,8 +48,11 @@
 			/>
 		{/each}
 	</div>
+	<div class="all-projects">
+		<a href="/projects" class="all-projects-link">See all projects <span class="arrow">→</span></a>
+	</div>
 </section>
-<section style="margin-top: 15rem;">
+<section class="contact-section">
 	<Contact />
 </section>
 
@@ -96,6 +99,40 @@
 		gap: 100px;
 	}
 
+	.all-projects {
+		display: flex;
+		justify-content: center;
+		margin-top: 6rem;
+	}
+
+	.all-projects-link {
+		padding: 0.75rem 1.75rem;
+		border: 1px solid rgba(234, 234, 234, 0.3);
+		border-radius: 999rem;
+		transition:
+			border-color 0.3s ease,
+			background-color 0.3s ease;
+	}
+
+	.all-projects-link:hover,
+	.all-projects-link:focus-visible {
+		border-color: var(--color-accent);
+		background-color: rgba(46, 204, 112, 0.08);
+	}
+
+	.arrow {
+		display: inline-block;
+		transition: translate 0.3s ease;
+	}
+
+	.all-projects-link:hover .arrow {
+		translate: 0.3rem 0;
+	}
+
+	.contact-section {
+		margin-top: 10rem;
+	}
+
 	@media (max-width: 768px) {
 		.section-header {
 			display: flex;
@@ -106,6 +143,14 @@
 
 		.section-button {
 			margin-left: 0;
+		}
+
+		.all-projects {
+			margin-top: 4rem;
+		}
+
+		.contact-section {
+			margin-top: 6rem;
 		}
 	}
 </style>
