@@ -15,7 +15,7 @@ tags:
   - EnTT
   - GLFW
   - GLM
-  - ImGUI
+  - ImGui
   - stb
   - tinyobjloader
 repo: https://github.com/chFleschutz/aegis-engine

@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { SITE_NAME } from '$lib/site';
+
 	const currentYear = new Date().getFullYear();
 </script>
 
 <footer>
-	<p>Created by me &copy {currentYear}</p>
+	<p>&copy; {currentYear} {SITE_NAME}</p>
 	<div class="gradient"></div>
 </footer>
 

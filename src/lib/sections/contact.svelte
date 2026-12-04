@@ -19,8 +19,8 @@
 </script>
 
 <div class="contact reveal">
-	<h2 class="text-gradient">Let's Get In Touch</h2>
-	<p>If you have any questions feel free to contact me</p>
+	<h2 class="text-gradient">Let's get in touch</h2>
+	<p>Have a question or want to work together? Send me an email.</p>
 	<span class="copied-message" class:visible={copied} role="status">
 		{copied ? 'Copied' : '\u00a0'}
 	</span>
@@ -80,10 +80,6 @@
 	}
 
 	@media (max-width: 768px) {
-		.contact {
-			margin-top: 15rem;
-		}
-
 		.email-container {
 			padding: 0.25rem 0.25rem 0.25rem 1.5rem;
 		}

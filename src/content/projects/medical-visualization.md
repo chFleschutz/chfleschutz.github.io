@@ -12,7 +12,7 @@ images:
 tags:
   - C++
   - Qt
-  - OpenGl
+  - OpenGL
 repo: https://github.com/chFleschutz/medical-visualization
 featured: true
 sortPriority: 97

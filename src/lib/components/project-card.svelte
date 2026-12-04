@@ -5,6 +5,8 @@
 		image?: string;
 		imagePosition?: string;
 		description?: string;
+		/** Technologies; the first few are shown under the description */
+		tags?: string[];
 		/** Defer loading the image; leave off for cards visible on first paint */
 		lazy?: boolean;
 		/** Project id, names the image and title so they morph into the project page */
@@ -17,11 +19,15 @@
 		image,
 		imagePosition = 'center',
 		description = '',
+		tags = [],
 		lazy = false,
 		transitionId
 	}: Props = $props();
 
 	const maxTilt = 6; // degrees
+	const maxTags = 3;
+
+	let shownTags = $derived(tags.slice(0, maxTags));
 
 	let card = $state<HTMLAnchorElement>();
 
@@ -69,6 +75,13 @@
 	{#if description && description.length > 0}
 		<p>{description}</p>
 	{/if}
+	{#if shownTags.length > 0}
+		<ul class="tags" aria-label="Technologies">
+			{#each shownTags as tag (tag)}
+				<li>{tag}</li>
+			{/each}
+		</ul>
+	{/if}
 </a>
 
 <style>
@@ -82,6 +95,7 @@
 		display: flex;
 		flex-direction: column;
 		padding: 0.75rem 0.75rem 1.25rem;
+		text-transform: none; /* Links are uppercase by default */
 		border-radius: 16px;
 		border: 1px solid rgba(255, 255, 255, 0.07);
 		background: rgba(255, 255, 255, 0.025);
@@ -159,9 +173,26 @@
 	}
 
 	p {
-		text-transform: none;
 		margin: 0 0.25rem;
 		color: rgba(234, 234, 234, 0.75);
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: auto 0.25rem 0;
+		padding: 1rem 0 0;
+		list-style: none;
+	}
+
+	.tags li {
+		padding: 0.1rem 0.6rem;
+		font-size: 0.75rem;
+		font-weight: var(--font-weight-regular);
+		color: rgba(234, 234, 234, 0.85);
+		border: 1px solid rgba(41, 128, 185, 0.6);
+		border-radius: 999rem;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
