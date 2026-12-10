@@ -356,8 +356,14 @@
 	}
 
 	@media (max-width: 768px) {
+		/* The mobile header is taller than on desktop, so centering the text in the viewport
+		   pushed the heading under the menu. Start the text below the header instead (140px is
+		   the overlap set in +page.svelte), and let the hero grow on short screens. */
 		.hero {
-			height: 90vh;
+			box-sizing: border-box;
+			height: auto;
+			min-height: 90vh;
+			padding: calc(140px + 2rem) 0 7rem;
 		}
 
 		.hero-text {

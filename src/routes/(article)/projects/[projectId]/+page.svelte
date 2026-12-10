@@ -3,6 +3,7 @@
 	import type { ProjectMetadata } from '$lib/types';
 	import CarouselImage from '$lib/components/carousel-image.svelte';
 	import Seo from '$lib/components/seo.svelte';
+	import { imageSrc } from '$lib/projects';
 
 	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
 	import {
@@ -32,7 +33,7 @@
 <Seo
 	title={data.meta.title}
 	description={data.meta.description}
-	image={data.meta.coverImage || data.meta.images?.[0]}
+	image={data.meta.coverImage || (data.meta.images?.[0] && imageSrc(data.meta.images[0]))}
 	type="article"
 />
 
@@ -59,6 +60,7 @@
 		<CarouselImage
 			images={data.meta.images}
 			title={data.meta.title}
+			priority
 			transitionName="project-image-{data.id}"
 		/>
 	{/if}

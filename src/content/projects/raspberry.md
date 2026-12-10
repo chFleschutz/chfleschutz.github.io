@@ -6,9 +6,12 @@ tags:
   - Game Jam
 coverImage: /images/raspberry/raspberry-shot.webp
 images:
-  - /images/raspberry/raspberry-menu.webp
-  - /images/raspberry/raspberry-dash.webp
-  - /images/raspberry/raspberry-shot.webp
+  - src: /images/raspberry/raspberry-menu.webp
+    alt: Main menu over a steampunk city at dusk
+  - src: /images/raspberry/raspberry-dash.webp
+    alt: Top-down view of the player dashing through a rocky cave
+  - src: /images/raspberry/raspberry-shot.webp
+    alt: Top-down view of the player in a rocky level with the score display
 repo: https://github.com/chFleschutz/raspberry-jam
 sortPriority: 30
 ---

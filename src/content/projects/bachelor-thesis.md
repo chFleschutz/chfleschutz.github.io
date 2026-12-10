@@ -8,9 +8,12 @@ tags:
   - Vulkan
 coverImage: /images/bachelor-thesis/shadow-map.webp
 images:
-  - /images/bachelor-thesis/shadow-map.webp
-  - /images/bachelor-thesis/solar-system.png
-  - /images/bachelor-thesis/coloseum.webp
+  - src: /images/bachelor-thesis/shadow-map.webp
+    alt: Simple scene of a cube, sphere and walls casting shadows from a shadow map
+  - src: /images/bachelor-thesis/solar-system.png
+    alt: Wireframe solar system with a yellow sun, a blue planet and a moon
+  - src: /images/bachelor-thesis/coloseum.webp
+    alt: Colosseum skybox above a striped floor with colored cubes
 sortPriority: 60
 ---
 

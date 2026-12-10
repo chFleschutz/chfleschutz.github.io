@@ -3,12 +3,18 @@ title: Medical Visualization
 description: Visualizes CT scans with direct volume rendering and slice viewing using Qt and OpenGL.
 coverImage: /images/medical-vis/volume-render-phong.webp
 images:
-  - /images/medical-vis/volume-render-phong.webp
-  - /images/medical-vis/volume-render-tfn.webp
-  - /images/medical-vis/volume-render-drr.webp
-  - /images/medical-vis/volume-render-mip.webp
-  - /images/medical-vis/slice-viewer.webp
-  - /images/medical-vis/pandemic-sim.webp
+  - src: /images/medical-vis/volume-render-phong.webp
+    alt: CT volume colored by a transfer function with Phong shading
+  - src: /images/medical-vis/volume-render-tfn.webp
+    alt: CT volume colored by a transfer function without shading
+  - src: /images/medical-vis/volume-render-drr.webp
+    alt: CT volume rendered as a digitally reconstructed radiograph
+  - src: /images/medical-vis/volume-render-mip.webp
+    alt: CT volume rendered with maximum intensity projection
+  - src: /images/medical-vis/slice-viewer.webp
+    alt: CT slice viewer next to a histogram of the scan's values
+  - src: /images/medical-vis/pandemic-sim.webp
+    alt: Pandemic simulation with moving agents, a population chart and a pie chart
 tags:
   - C++
   - Qt

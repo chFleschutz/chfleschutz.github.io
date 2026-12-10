@@ -1,14 +1,18 @@
 <script lang="ts">
 	import emblaCarouselSvelte from 'embla-carousel-svelte';
 	import type { EmblaOptionsType, EmblaPluginType, EmblaCarouselType } from 'embla-carousel';
+	import type { ProjectImage } from '$lib/types';
 
 	interface Props {
-		images?: string[];
-		/** Project title, used for the image alt text */
+		/** Paths, or { src, alt } objects. Plain paths get a generic alt text. */
+		images?: ProjectImage[];
+		/** Project title, used for the generic alt text */
 		title?: string;
 		options?: EmblaOptionsType;
 		optionsThumbs?: EmblaOptionsType;
 		plugins?: EmblaPluginType[];
+		/** Load the first image with high priority; set for the carousel at the top of the page */
+		priority?: boolean;
 		/** view-transition-name for the first image, so a project card image morphs into it */
 		transitionName?: string;
 	}
@@ -23,8 +27,17 @@
 			containScroll: 'keepSnaps'
 		},
 		plugins = [],
+		priority = false,
 		transitionName
 	}: Props = $props();
+
+	let slides = $derived(
+		images.map((image, i) =>
+			typeof image === 'string'
+				? { src: image, alt: `${title} screenshot ${i + 1} of ${images.length}` }
+				: image
+		)
+	);
 
 	let emblaMain: EmblaCarouselType;
 	let emblaThumbs: EmblaCarouselType;
@@ -57,12 +70,14 @@
 <div class="carousel">
 	<div class="embla" use:emblaCarouselSvelte={{ options, plugins }} onemblaInit={onInitMain}>
 		<div class="embla-container">
-			{#each images as image, i}
+			{#each slides as image, i}
 				<div class="embla-slide">
 					<img
-						src={image}
-						alt="{title} screenshot {i + 1} of {images.length}"
+						src={image.src}
+						alt={image.alt}
 						decoding="async"
+						loading={i > 0 ? 'lazy' : undefined}
+						fetchpriority={i === 0 && priority ? 'high' : undefined}
 						style:view-transition-class={i === 0 && transitionName ? 'project-image' : undefined}
 						style:view-transition-name={i === 0 ? transitionName : undefined}
 					/>
@@ -77,7 +92,7 @@
 			onemblaInit={onInitThumbs}
 		>
 			<div class="embla-container thumbs-container">
-				{#each images as image, i}
+				{#each slides as image, i}
 					<button
 						class="embla-slide thumb-slide"
 						class:is-selected={i === selectedIndex}
@@ -85,7 +100,7 @@
 						aria-current={i === selectedIndex}
 						onclick={() => onThumbClick(i)}
 					>
-						<img src={image} alt="" decoding="async" />
+						<img src={image.src} alt="" decoding="async" />
 					</button>
 				{/each}
 			</div>
@@ -109,10 +124,11 @@
 		gap: 1rem;
 	}
 
+	/* A fixed 16:9 frame, so the page doesn't shift as images load; other shapes are letterboxed */
 	.embla-slide {
 		flex: 0 0 100%;
 		min-width: 0;
-		max-height: 550px;
+		aspect-ratio: 16 / 9;
 		display: flex;
 		justify-content: center;
 		align-items: center;
@@ -121,7 +137,7 @@
 	.embla-slide img {
 		max-width: 100%;
 		max-height: 100%;
-		object-fit: cover;
+		object-fit: contain;
 		border-radius: 10px;
 		margin: 0;
 	}
@@ -159,10 +175,6 @@
 	@media (max-width: 768px) {
 		.thumbs {
 			--thumbs-slide-height: 5rem;
-		}
-
-		.embla-slide {
-			max-height: 300px;
 		}
 
 		.thumb-slide {

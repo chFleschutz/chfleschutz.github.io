@@ -19,7 +19,7 @@
 
 <Seo />
 
-<div style="margin-top: -140px;">
+<div class="hero-wrapper">
 	<Hero />
 	<button
 		class="chevron hover-effect"
@@ -57,6 +57,13 @@
 </section>
 
 <style>
+	/* Pulls the hero up behind the header so the shader fills the top of the page. The hero
+	   adds the same amount of top padding on mobile, see hero.svelte. */
+	.hero-wrapper {
+		position: relative;
+		margin-top: -140px;
+	}
+
 	@keyframes bounce {
 		0%,
 		100% {

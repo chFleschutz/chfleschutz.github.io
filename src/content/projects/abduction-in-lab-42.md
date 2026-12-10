@@ -8,10 +8,14 @@ tags:
   - Blender
 coverImage: /images/abduction-in-lab-42/cover.webp
 images:
-  - /images/abduction-in-lab-42/poster.webp
-  - /images/abduction-in-lab-42/level2.webp
-  - /images/abduction-in-lab-42/level1.webp
-  - /images/abduction-in-lab-42/level0.webp
+  - src: /images/abduction-in-lab-42/poster.webp
+    alt: Abduction in Lab 42 poster with the robot companion and scenes from all three levels
+  - src: /images/abduction-in-lab-42/level2.webp
+    alt: View from a window over a medieval town and castle in the third level
+  - src: /images/abduction-in-lab-42/level1.webp
+    alt: Neon cubes floating along a glowing corridor in the second level
+  - src: /images/abduction-in-lab-42/level0.webp
+    alt: Lab room with shelves, a robotic arm and colored blocks to place in the first level
 repo: https://github.com/chFleschutz/abduction-in-lab-42
 sortPriority: 20
 ---
