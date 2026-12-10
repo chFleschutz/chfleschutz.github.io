@@ -6,12 +6,18 @@ tags:
   - Game Jam
 coverImage: /images/eternal-flame/eternal-flame-climb.webp
 images:
-  - /images/eternal-flame/eternal-flame-menu.webp
-  - /images/eternal-flame/eternal-flame-climb.webp
-  - /images/eternal-flame/eternal-flame-traverse.webp
-  - /images/eternal-flame/eternal-flame-hide.webp
-  - /images/eternal-flame/eternal-flame-vault.webp
-  - /images/eternal-flame/eternal-flame-ending.webp
+  - src: /images/eternal-flame/eternal-flame-menu.webp
+    alt: Main menu over a snowy mountain plateau with the Eternal Flame logo
+  - src: /images/eternal-flame/eternal-flame-climb.webp
+    alt: Character climbing a snowy stone wall
+  - src: /images/eternal-flame/eternal-flame-traverse.webp
+    alt: Character shimmying along a ledge on a cliff face
+  - src: /images/eternal-flame/eternal-flame-hide.webp
+    alt: Character crouching behind a low stone wall in the snow
+  - src: /images/eternal-flame/eternal-flame-vault.webp
+    alt: Character vaulting over a stone wall on a cliff edge
+  - src: /images/eternal-flame/eternal-flame-ending.webp
+    alt: Character standing before a burning flame in an orange-lit ending scene
 repo: https://gitlab.com/chFleschutz/eternal-flame
 sortPriority: 50
 ---

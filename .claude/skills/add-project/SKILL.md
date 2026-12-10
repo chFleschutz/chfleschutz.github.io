@@ -20,8 +20,9 @@ from `ProjectMetadata` in `src/lib/types.ts`:
 title: My Project
 description: One sentence, shown on the project card, the Showcase and link previews.
 coverImage: /images/<slug>/cover.webp # card thumbnail and link preview image (falls back to images[0])
-images: # carousel at the top of the project page
-  - /images/<slug>/shot1.webp
+images: # carousel at the top of the project page; alt describes what the image shows
+  - src: /images/<slug>/shot1.webp
+    alt: Player climbing a snowy cliff
 tags:
   - C++
 repo: https://github.com/chFleschutz/<repo> # optional, adds a "Visit Repo" button
@@ -39,6 +40,8 @@ To see which priorities are taken, run `grep -H sortPriority src/content/project
   1920px wide at most).
 - Reference them with root-relative paths (`/images/<slug>/x.webp`), never `static/...` or
   relative paths.
+- Give every carousel image an `alt` that says what it shows ("Horde of creatures between shipping
+  containers"), not "screenshot 1". Quote the alt if it contains `: ` or starts with a symbol.
 - Don't invent screenshots. If the user hasn't supplied images, ask, or leave the project
   `hidden: true` until they exist.
 
@@ -56,7 +59,12 @@ The body is Markdown that can contain Svelte. Follow the existing write-ups (for
   	import CarouselImage from '$lib/components/carousel-image.svelte';
   </script>
 
-  <CarouselImage images={['/images/<slug>/a.webp', '/images/<slug>/b.webp']} />
+  <CarouselImage
+  	images={[
+  		{ src: '/images/<slug>/a.webp', alt: 'What image a shows' },
+  		{ src: '/images/<slug>/b.webp', alt: 'What image b shows' }
+  	]}
+  />
   ```
 
 Write in first person, in the same tone as the other projects. Ask the user for facts you don't

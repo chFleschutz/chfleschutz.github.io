@@ -2,6 +2,7 @@
 // Checks the project content that the build does not validate:
 //   - required frontmatter fields in src/content/projects/*.md (non-hidden projects)
 //   - every referenced /images/... path exists in static/
+//   - every carousel image has alt text
 //   - the home page Showcase has featured projects
 // Usage: node .claude/skills/add-project/scripts/check-projects.mjs
 // Exits with code 1 if any error is found.
@@ -18,6 +19,7 @@ const errors = [];
 const warnings = [];
 
 // Minimal parser for the flat frontmatter used here: `key: value` and `key:` + `- item` lists.
+// A list item can be an object (`- src: x` + indented `alt: y`), which becomes { src, alt }.
 function parseFrontmatter(text) {
 	const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
 	if (!match) return null;
@@ -28,7 +30,14 @@ function parseFrontmatter(text) {
 		if (!line.trim()) continue;
 		const item = line.match(/^\s+-\s*(.*)$/);
 		if (item && listKey) {
-			data[listKey].push(item[1].trim());
+			const field = item[1].match(/^([A-Za-z]\w*):\s*(.*)$/);
+			data[listKey].push(field ? { [field[1]]: field[2].trim() } : item[1].trim());
+			continue;
+		}
+		const nested = line.match(/^\s+([A-Za-z]\w*):\s*(.*)$/);
+		const last = listKey && data[listKey].at(-1);
+		if (nested && last && typeof last === 'object') {
+			last[nested[1]] = nested[2].trim();
 			continue;
 		}
 		const pair = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
@@ -82,9 +91,18 @@ for (const file of readdirSync(projectsDir).filter((f) => f.endsWith('.md'))) {
 		warnings.push(`${where}: no "images" (page has no carousel)`);
 	}
 
+	const images = Array.isArray(data.images) ? data.images : [];
+	for (const image of images) {
+		if (typeof image === 'string') {
+			warnings.push(`${where}: no alt text for ${image} (use "- src:" with "alt:")`);
+		} else if (!image.src || !image.alt) {
+			errors.push(`${where}: image needs both "src" and "alt": ${JSON.stringify(image)}`);
+		}
+	}
+
 	const refs = new Set([
 		...(typeof data.coverImage === 'string' ? [data.coverImage] : []),
-		...(Array.isArray(data.images) ? data.images : []),
+		...images.map((image) => (typeof image === 'string' ? image : image.src)).filter(Boolean),
 		...imageRefs(body)
 	]);
 	for (const url of refs) {

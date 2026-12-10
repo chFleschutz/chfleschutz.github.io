@@ -3,13 +3,20 @@ title: Dustveil
 description: Horde shooter with co-op multiplayer, built in Unreal Engine 5 as a student team project.
 coverImage: /images/dustveil/dustveil-horde.webp
 images:
-  - /images/dustveil/dustveil-horde.webp
-  - /images/dustveil/dustveil-menu.webp
-  - /images/dustveil/dustveil-poster.webp
-  - /images/dustveil/dustveil-fps.webp
-  - /images/dustveil/dustveil-mp.webp
-  - /images/dustveil/dustveil-shot.webp
-  - /images/dustveil/dustveil-down.webp
+  - src: /images/dustveil/dustveil-horde.webp
+    alt: Horde of creatures crowding between shipping containers in the canyon
+  - src: /images/dustveil/dustveil-menu.webp
+    alt: Main menu scene with a soldier fighting creatures by shipping containers
+  - src: /images/dustveil/dustveil-poster.webp
+    alt: Dustveil poster with soldiers, creatures and a skull logo
+  - src: /images/dustveil/dustveil-fps.webp
+    alt: First-person view with a rifle in a sunlit desert canyon
+  - src: /images/dustveil/dustveil-mp.webp
+    alt: Three co-op players in armor standing together in the canyon
+  - src: /images/dustveil/dustveil-shot.webp
+    alt: Shooting at a group of creatures in a container yard
+  - src: /images/dustveil/dustveil-down.webp
+    alt: Red damage overlay as a creature attacks the player in the canyon
 tags:
   - Unreal Engine
   - C++

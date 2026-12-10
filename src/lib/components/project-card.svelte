@@ -69,9 +69,9 @@
 			/>
 		</div>
 	{/if}
-	<h3 style:view-transition-name={transitionId ? `project-title-${transitionId}` : undefined}>
+	<h2 style:view-transition-name={transitionId ? `project-title-${transitionId}` : undefined}>
 		{title}
-	</h3>
+	</h2>
 	{#if description && description.length > 0}
 		<p>{description}</p>
 	{/if}
@@ -167,8 +167,10 @@
 		scale: 1.06;
 	}
 
-	.project-card h3 {
+	/* h2, since the card follows the page h1, but sized like the global h3 */
+	.project-card h2 {
 		width: fit-content;
+		font-size: var(--font-size-medium);
 		margin: 1rem 0.25rem 0.3rem;
 	}
 

@@ -3,11 +3,16 @@ title: Aegis Engine
 description: A Vulkan render engine written in C++ with PBR, a framegraph for multipass rendering and ECS scene management.
 coverImage: /images/aegis/helmets.webp
 images:
-  - /images/aegis/helmets.webp
-  - /images/aegis/sponza.webp
-  - /images/aegis/lights.webp
-  - /images/aegis/ui.webp
-  - /images/aegis/metal-roughness.webp
+  - src: /images/aegis/helmets.webp
+    alt: Two sci-fi helmets rendered with PBR materials against a cloudy sky
+  - src: /images/aegis/sponza.webp
+    alt: Sponza atrium with stone arches and colored curtains
+  - src: /images/aegis/lights.webp
+    alt: Helmets surrounded by a ring of many small colored point lights
+  - src: /images/aegis/ui.webp
+    alt: Editor UI with the scene hierarchy, entity properties, profiler and framegraph resources around a helmet
+  - src: /images/aegis/metal-roughness.webp
+    alt: Grid of spheres going from metal to non-metal and from smooth to rough
 tags:
   - C++20
   - Vulkan
@@ -58,15 +63,15 @@ The engine features a physically based rendering (PBR) pipeline that produces re
 This integrates naturally with the deferred rendering pipeline. Instead of computing the lighting during object rendering, the material properties are written into the **G‑Buffer**, which creates a set of images that store per‑pixel surface attributes, shown in the images below:
 
 <CarouselImage images={[
-'/images/aegis/pbr-albedo.webp',
-'/images/aegis/pbr-ao.webp',
-'/images/aegis/pbr-metallic.webp',
-'/images/aegis/pbr-roughness.webp',
+{ src: '/images/aegis/pbr-albedo.webp', alt: 'Albedo G-buffer of the Sponza scene with the helmet and sphere grid' },
+{ src: '/images/aegis/pbr-ao.webp', alt: 'Ambient occlusion G-buffer of the same scene in grayscale' },
+{ src: '/images/aegis/pbr-metallic.webp', alt: 'Metallic G-buffer, with metal surfaces bright and everything else black' },
+{ src: '/images/aegis/pbr-roughness.webp', alt: 'Roughness G-buffer, with smooth surfaces dark and rough surfaces bright' },
 ]}/>
 
 In a subsequent stage, a compute shader combines these buffers to calculate the final lit image:
 
-![PBR Lit](/images/aegis/pbr-lit.webp)
+![Final image after the lighting pass combines the G-buffers](/images/aegis/pbr-lit.webp)
 
 The PBR lighting model splits light into diffuse (soft light) and specular (shiny reflections), controlled by the material’s roughness. Diffuse reflection is modeled using a simple Lambertian term, while specular reflection is handled using the more complex **Cook‑Torrance BRDF** approximation.
 

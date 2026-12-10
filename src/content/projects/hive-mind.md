@@ -7,11 +7,16 @@ tags:
   - Blender
 coverImage: /images/hive-mind/cover.webp
 images:
-  - /images/hive-mind/cover.webp
-  - /images/hive-mind/hive-mind-pcg1.webp
-  - /images/hive-mind/hive-mind-pcg2.webp
-  - /images/hive-mind/hive-mind-placement.webp
-  - /images/hive-mind/hive-mind-unit.webp
+  - src: /images/hive-mind/cover.webp
+    alt: Close-up of a hexagon map with forests, mountains, water and sand
+  - src: /images/hive-mind/hive-mind-pcg1.webp
+    alt: Randomly generated hexagon island with forests, beaches and lakes
+  - src: /images/hive-mind/hive-mind-pcg2.webp
+    alt: Another generated hexagon map with a different layout
+  - src: /images/hive-mind/hive-mind-placement.webp
+    alt: Group of blue units placed on the hexagon map
+  - src: /images/hive-mind/hive-mind-unit.webp
+    alt: Unit's path highlighted across the hexagon tiles
 repo: https://github.com/chFleschutz/hive-mind
 sortPriority: 10
 ---

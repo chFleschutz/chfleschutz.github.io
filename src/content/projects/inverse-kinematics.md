@@ -7,7 +7,8 @@ tags:
   - Qt
 coverImage: /images/inverse-kinematics/ik.jpg
 images:
-  - /images/inverse-kinematics/ik-demo.webp
+  - src: /images/inverse-kinematics/ik-demo.webp
+    alt: Four-joint chain reaching for a red target, with CCD and FABRIK options
 repo: https://github.com/chFleschutz/inverse-kinematics-algorithms
 sortPriority: 80
 ---
