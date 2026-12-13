@@ -10,6 +10,9 @@ images:
   - src: /images/inverse-kinematics/ik-demo.webp
     alt: Four-joint chain reaching for a red target, with CCD and FABRIK options
 repo: https://github.com/chFleschutz/inverse-kinematics-algorithms
+year: 2022
+context: University
+team: Solo
 sortPriority: 80
 ---
 

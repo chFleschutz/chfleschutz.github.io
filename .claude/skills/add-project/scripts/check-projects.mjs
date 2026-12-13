@@ -91,8 +91,10 @@ for (const file of readdirSync(projectsDir).filter((f) => f.endsWith('.md'))) {
 	for (const key of ['year', 'team']) {
 		if (!data[key]) warnings.push(`${where}: no "${key}" (not shown on the card or page)`);
 	}
-	if (data.year && !/^\d{4}( - \d{4})?$/.test(data.year.replace(/^['"]|['"]$/g, ''))) {
-		errors.push(`${where}: "year" should be like 2024 or '2023 - 2025': ${data.year}`);
+	if (data.year && !/^\d{4}( - (\d{4}|Present))?$/.test(data.year.replace(/^['"]|['"]$/g, ''))) {
+		errors.push(
+			`${where}: "year" should be like 2024, '2023 - 2025' or '2023 - Present': ${data.year}`
+		);
 	}
 	if (data.team && !/^(Solo|Team of \d+)$/.test(data.team)) {
 		errors.push(`${where}: "team" should be "Solo" or "Team of <n>": ${data.team}`);

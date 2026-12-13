@@ -26,7 +26,7 @@ images: # carousel at the top of the project page; alt describes what the image 
 tags:
   - C++
 repo: https://github.com/chFleschutz/<repo> # optional, adds a "Visit Repo" button
-year: 2024 # when it was made; a range is quoted: '2023 - 2025'
+year: 2024 # when it was made; a range is quoted: '2023 - 2025' or '2023 - Present'
 context: University # where it was made: University, Game Jam or Personal
 team: Team of 5 # Solo, or Team of <n>
 role: Weapons, AI navigation # team projects only: what I did, a few comma-separated areas

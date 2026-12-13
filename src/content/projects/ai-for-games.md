@@ -19,6 +19,9 @@ images:
   - src: /images/ai-for-games/r-q-learning.webp
     alt: R-Q learning on a five-node graph, with the R and Q matrices below
 repo: https://github.com/chFleschutz/ai-for-games
+year: 2024
+context: University
+team: Solo
 sortPriority: 70
 ---
 

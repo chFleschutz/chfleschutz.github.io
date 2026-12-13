@@ -14,6 +14,7 @@ images:
     alt: Wireframe solar system with a yellow sun, a blue planet and a moon
   - src: /images/bachelor-thesis/coloseum.webp
     alt: Colosseum skybox above a striped floor with colored cubes
+year: 2024
 context: University
 team: Solo
 sortPriority: 60

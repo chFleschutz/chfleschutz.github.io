@@ -11,7 +11,7 @@ export interface ProjectFrontmatter {
 	images?: ProjectImage[];
 	tags?: string[];
 	repo?: string;
-	/** When it was made, e.g. 2024 or '2023 - 2025' */
+	/** When it was made, e.g. 2024 or '2023 - Present' */
 	year?: number | string;
 	/** Where it was made, e.g. University, Game Jam, Personal */
 	context?: string;
