@@ -370,6 +370,12 @@
 			width: 80%;
 		}
 
+		/* The animated outline of the blob can still pass behind the heading on small screens.
+		   A dark halo keeps it readable; text-shadow would paint over the background-clip gradient. */
+		.hero-text h1 {
+			filter: drop-shadow(0 0 0.4rem rgb(0 0 0 / 0.9)) drop-shadow(0 0 1rem rgb(0 0 0 / 0.6));
+		}
+
 		.debug {
 			display: none;
 		}
