@@ -64,7 +64,7 @@
 <div class="hero">
 	<div class="hero-text">
 		<h1 class="text-gradient">Hi, I'm Christoph</h1>
-		<p>Software engineer in simulation by day, building my own Vulkan engine by night</p>
+		<p>Software engineer with a focus on real-time rendering and Vulkan</p>
 		<LinkIcons />
 	</div>
 	<div class="sdf">

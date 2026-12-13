@@ -2,7 +2,7 @@
 	<div class="about-text">
 		<h1 class="text-gradient">About me</h1>
 		<p>
-			I'm a software engineer working in simulation, with a Master's degree in <strong
+			I'm a software engineer with a Master's degree in <strong
 				>Game Engineering and Visual Computing</strong
 			> from the University of Applied Sciences Kempten.
 		</p>
