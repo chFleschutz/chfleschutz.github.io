@@ -64,7 +64,7 @@
 <div class="hero">
 	<div class="hero-text">
 		<h1 class="text-gradient">Hi, I'm Christoph</h1>
-		<p>I'm a software engineer specializing in C++ development and GPU programming</p>
+		<p>Software engineer with a passion for real-time rendering and Vulkan</p>
 		<LinkIcons />
 	</div>
 	<div class="sdf">
@@ -144,6 +144,7 @@
 
 	.hero-text p {
 		font-size: var(--font-size-medium);
+		text-wrap: balance;
 	}
 
 	.sdf {
