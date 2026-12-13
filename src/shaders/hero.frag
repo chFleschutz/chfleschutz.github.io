@@ -115,9 +115,19 @@ vec4 distanceSlice(vec2 uv)
     return vec4(color * alpha, alpha);
 }
 
+// On portrait screens the blob is sized by the narrow width, so it ends up shorter than the hero
+// text and its bright outline cuts through the headline. Stretching the view vertically makes the
+// blob taller there, so the text stays inside its dark middle. Landscape screens are unaffected.
+vec2 portraitStretch()
+{
+    float aspect = uResolution.y / uResolution.x;
+    return vec2(1.0, 1.0 + 0.8 * smoothstep(1.4, 2.2, aspect));
+}
+
 void main()
 {
     vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / min(uResolution.x, uResolution.y);
+    uv /= portraitStretch();
 
     // Output is premultiplied alpha, the page background shows through
     if (uMode == 1)
