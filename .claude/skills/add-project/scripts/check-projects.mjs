@@ -3,6 +3,7 @@
 //   - required frontmatter fields in src/content/projects/*.md (non-hidden projects)
 //   - every referenced /images/... path exists in static/
 //   - every carousel image has alt text
+//   - year, team and role are well-formed, and every visible project has a year and team
 //   - the home page Showcase has featured projects
 // Usage: node .claude/skills/add-project/scripts/check-projects.mjs
 // Exits with code 1 if any error is found.
@@ -87,6 +88,18 @@ for (const file of readdirSync(projectsDir).filter((f) => f.endsWith('.md'))) {
 	}
 	if (data.repo && !/^https:\/\//.test(data.repo))
 		errors.push(`${where}: "repo" is not an https URL`);
+	for (const key of ['year', 'team']) {
+		if (!data[key]) warnings.push(`${where}: no "${key}" (not shown on the card or page)`);
+	}
+	if (data.year && !/^\d{4}( - \d{4})?$/.test(data.year.replace(/^['"]|['"]$/g, ''))) {
+		errors.push(`${where}: "year" should be like 2024 or '2023 - 2025': ${data.year}`);
+	}
+	if (data.team && !/^(Solo|Team of \d+)$/.test(data.team)) {
+		errors.push(`${where}: "team" should be "Solo" or "Team of <n>": ${data.team}`);
+	}
+	if (data.role && data.team === 'Solo') {
+		warnings.push(`${where}: "role" is set on a solo project (only useful for team projects)`);
+	}
 	if (!Array.isArray(data.images) || data.images.length === 0) {
 		warnings.push(`${where}: no "images" (page has no carousel)`);
 	}

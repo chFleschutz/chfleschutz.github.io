@@ -13,6 +13,8 @@ images:
   - src: /images/raspberry/raspberry-shot.webp
     alt: Top-down view of the player in a rocky level with the score display
 repo: https://github.com/chFleschutz/raspberry-jam
+context: Game Jam
+team: Team of 2
 sortPriority: 30
 ---
 
