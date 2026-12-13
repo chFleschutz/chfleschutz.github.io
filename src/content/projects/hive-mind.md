@@ -18,6 +18,9 @@ images:
   - src: /images/hive-mind/hive-mind-unit.webp
     alt: Unit's path highlighted across the hexagon tiles
 repo: https://github.com/chFleschutz/hive-mind
+year: 2023
+context: Personal
+team: Solo
 sortPriority: 10
 ---
 

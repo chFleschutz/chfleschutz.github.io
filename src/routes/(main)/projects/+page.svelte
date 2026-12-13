@@ -1,13 +1,17 @@
 <script lang="ts">
 	import ProjectCard from '$lib/components/project-card.svelte';
 	import Seo from '$lib/components/seo.svelte';
-	import type { Project } from '$lib/types';
+	import type { Project, ProjectMetadata } from '$lib/types';
 
 	interface Props {
 		data: { projects: Project[] };
 	}
 
 	let { data }: Props = $props();
+
+	// Year and solo/team, e.g. "2024 · Team of 5"
+	const cardMeta = (meta: ProjectMetadata) =>
+		[meta.year, meta.team].filter((value) => value !== undefined && value !== '').join(' · ');
 </script>
 
 <Seo
@@ -31,6 +35,7 @@
 				image={project.metadata.coverImage}
 				description={project.metadata.description}
 				tags={project.metadata.tags}
+				meta={cardMeta(project.metadata)}
 				lazy={i >= 2}
 				transitionId={project.id}
 			/>

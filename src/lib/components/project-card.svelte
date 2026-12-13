@@ -7,6 +7,8 @@
 		description?: string;
 		/** Technologies; the first few are shown under the description */
 		tags?: string[];
+		/** Short context line above the title, e.g. "2024 · Team of 5" */
+		meta?: string;
 		/** Defer loading the image; leave off for cards visible on first paint */
 		lazy?: boolean;
 		/** Project id, names the image and title so they morph into the project page */
@@ -20,6 +22,7 @@
 		imagePosition = 'center',
 		description = '',
 		tags = [],
+		meta = '',
 		lazy = false,
 		transitionId
 	}: Props = $props();
@@ -68,6 +71,9 @@
 				style:view-transition-class={transitionId ? 'project-image' : undefined}
 			/>
 		</div>
+	{/if}
+	{#if meta}
+		<p class="meta">{meta}</p>
 	{/if}
 	<h2 style:view-transition-name={transitionId ? `project-title-${transitionId}` : undefined}>
 		{title}
@@ -165,6 +171,19 @@
 
 	.project-card:hover img {
 		scale: 1.06;
+	}
+
+	.meta {
+		margin: 1rem 0.25rem 0;
+		font-size: 0.75rem;
+		font-weight: var(--font-weight-regular);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: rgba(234, 234, 234, 0.65);
+	}
+
+	.meta + h2 {
+		margin-top: 0.3rem;
 	}
 
 	/* h2, since the card follows the page h1, but sized like the global h3 */

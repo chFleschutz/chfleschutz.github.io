@@ -19,6 +19,9 @@ images:
   - src: /images/eternal-flame/eternal-flame-ending.webp
     alt: Character standing before a burning flame in an orange-lit ending scene
 repo: https://gitlab.com/chFleschutz/eternal-flame
+year: 2024
+context: Game Jam
+team: Solo
 sortPriority: 50
 ---
 

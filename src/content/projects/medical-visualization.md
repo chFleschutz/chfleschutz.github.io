@@ -21,6 +21,9 @@ tags:
   - OpenGL
 repo: https://github.com/chFleschutz/medical-visualization
 featured: true
+year: 2024
+context: University
+team: Solo
 sortPriority: 97
 ---
 

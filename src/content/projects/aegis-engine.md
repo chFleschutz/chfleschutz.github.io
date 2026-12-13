@@ -25,6 +25,9 @@ tags:
   - tinyobjloader
 repo: https://github.com/chFleschutz/aegis-engine
 featured: true
+year: '2023 - Present'
+context: Personal
+team: Solo
 sortPriority: 99
 ---
 

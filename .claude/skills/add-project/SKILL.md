@@ -26,11 +26,19 @@ images: # carousel at the top of the project page; alt describes what the image 
 tags:
   - C++
 repo: https://github.com/chFleschutz/<repo> # optional, adds a "Visit Repo" button
+year: 2024 # when it was made; a range is quoted: '2023 - 2025' or '2023 - Present'
+context: University # where it was made: University, Game Jam or Personal
+team: Team of 5 # Solo, or Team of <n>
+role: Weapons, AI navigation # team projects only: what I did, a few comma-separated areas
 sortPriority: 50 # higher is listed first on /projects; current range is 10 to 99
 hidden: false # true hides it from /projects and the sitemap, and its URL returns 404
 featured: false # true shows it in the home page Showcase
 ---
 ```
+
+`year`, `context`, `team` and `role` are shown under the title on the project page. The card on
+`/projects` shows only `year` and `team` ("2024 · Team of 5"). All four are optional, but give every
+visible project a `year` and `team`. Ask the user for them rather than guessing.
 
 To see which priorities are taken, run `grep -H sortPriority src/content/projects/*.md`.
 

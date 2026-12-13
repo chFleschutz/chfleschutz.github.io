@@ -3,7 +3,7 @@
 	import type { ProjectMetadata } from '$lib/types';
 	import CarouselImage from '$lib/components/carousel-image.svelte';
 	import Seo from '$lib/components/seo.svelte';
-	import { imageSrc } from '$lib/projects';
+	import { imageSrc, projectFacts } from '$lib/projects';
 
 	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
 	import {
@@ -28,6 +28,8 @@
 	}
 
 	let { data }: Props = $props();
+
+	let facts = $derived(projectFacts(data.meta));
 </script>
 
 <Seo
@@ -49,6 +51,16 @@
 			</a>
 		{/if}
 	</div>
+	{#if facts.length > 0}
+		<dl class="facts">
+			{#each facts as fact (fact.key)}
+				<div>
+					<dt>{fact.label}</dt>
+					<dd>{fact.value}</dd>
+				</div>
+			{/each}
+		</dl>
+	{/if}
 	{#if data.meta.tags}
 		<div class="tags">
 			{#each data.meta.tags as tag}
@@ -94,6 +106,25 @@
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
+	}
+
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 2.5rem;
+		margin: 1.25rem 0 0;
+	}
+
+	.facts dt {
+		font-size: 0.75rem;
+		font-weight: var(--font-weight-regular);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: rgba(234, 234, 234, 0.65);
+	}
+
+	.facts dd {
+		margin: 0.15rem 0 0;
 	}
 
 	.tags {
@@ -174,6 +205,12 @@
 
 		.repo-link {
 			margin-top: 0.5rem;
+		}
+
+		.facts {
+			justify-content: center;
+			text-align: center;
+			gap: 0.75rem 1.5rem;
 		}
 
 		.tags {

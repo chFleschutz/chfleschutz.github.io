@@ -11,6 +11,14 @@ export interface ProjectFrontmatter {
 	images?: ProjectImage[];
 	tags?: string[];
 	repo?: string;
+	/** When it was made, e.g. 2024 or '2023 - Present' */
+	year?: number | string;
+	/** Where it was made, e.g. University, Game Jam, Personal */
+	context?: string;
+	/** Solo, or a team size such as 'Team of 5' */
+	team?: string;
+	/** What I did on a team project, e.g. 'Weapons, AI navigation' */
+	role?: string;
 	hidden?: boolean;
 	featured?: boolean;
 	sortPriority?: number;
