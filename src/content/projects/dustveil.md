@@ -24,6 +24,9 @@ tags:
   - Scrum
 repo: https://gitlab.com/chFleschutz/dustveil
 featured: true
+context: University
+team: Team of 5
+role: Weapons, AI navigation, animation
 sortPriority: 98
 ---
 
