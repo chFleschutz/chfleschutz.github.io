@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://chfleschutz.github.io';
 export const SITE_NAME = 'Christoph Fleschutz';
 export const SITE_DESCRIPTION =
-	'Christoph Fleschutz, software engineer specializing in C++ development and GPU programming. Projects in real-time rendering, game engines and game development.';
+	'Christoph Fleschutz, graphics programmer building real-time renderers in C++ and Vulkan, from GPU-driven mesh shader pipelines to his own game engine.';
 export const SITE_IMAGE = '/images/aegis/helmets.webp';
